@@ -1,14 +1,20 @@
 'use client';
-import {useEffect,useId,useState} from 'react';
-import {AlertCircle,CheckCircle2} from 'lucide-react';
+import {useEffect,useId,useRef,useState} from 'react';
+import {AlertCircle,CheckCircle2,Loader2,MapPin,Store,Truck} from 'lucide-react';
 import type {DeliveryResult} from '../lib/delivery/check';
-interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void}
-export default function CartDeliveryOptions({pickup,onPickup,onVerified}:Props){
+import PickupSlotPicker,{type PickupSlot} from './PickupSlotPicker';
+interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void;pickupSlot:PickupSlot|null;onPickupSlot:(slot:PickupSlot|null)=>void}
+export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSlot,onPickupSlot}:Props){
  const id=useId();
  const [postcode,setPostcode]=useState('');
  const [result,setResult]=useState<DeliveryResult|null>(null);
  const [checking,setChecking]=useState(false);
  const [blurred,setBlurred]=useState(false);
+ // A postcode outside the zone leaves pickup as the only option until the customer changes it.
+ const [outOfZone,setOutOfZone]=useState<string|null>(null);
+ // The parent recreates onPickup every render, so the check effect reads it through a ref.
+ const choosePickup=useRef(onPickup);
+ useEffect(()=>{choosePickup.current=onPickup;});
  useEffect(()=>{try{setPostcode(sessionStorage.getItem('pluqr-delivery-postcode')||'');}catch{}},[]);
  useEffect(()=>{
   onVerified(null);setResult(null);
@@ -22,6 +28,7 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified}:Props){
     const data:DeliveryResult=await response.json();
     if(controller.signal.aborted)return;
     setResult(data);onVerified(data.status==='available'?normalized:null);
+    if(data.status==='unavailable'){setOutOfZone(normalized.replace(/^(\d{4})/,'$1 '));choosePickup.current(true);}
    }catch{if(!controller.signal.aborted)setResult({status:'error'});}
    finally{if(!controller.signal.aborted)setChecking(false);}
   },0);
@@ -34,17 +41,31 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified}:Props){
  const failed=result?.status==='error'||result?.status==='unconfigured';
  const available=result?.status==='available';
  const warning=invalid||outside||failed;
- const heading=checking?'Postcode controleren…':formatInvalid?'Ongeldige postcode':invalid?'Postcode niet gevonden':outside?'Buiten ons bezorggebied':failed?'Controle tijdelijk niet beschikbaar':available?'We bezorgen bij jou':'Waar mogen we bezorgen?';
- const detail=checking?'Even geduld.':formatInvalid?'Vul 4 cijfers en 2 letters in, bijvoorbeeld 1106 AK.':invalid?'We vinden geen adres bij deze postcode. Controleer de cijfers en letters.':outside?'Op deze postcode bezorgen we niet. Je kunt wel gratis afhalen in Amsterdam.':failed?'Probeer het opnieuw of kies gratis afhalen.':available?'Je kunt verder naar adres en betaling.':'Vul je postcode in. We controleren deze automatisch.';
- return <section className="cart-delivery-options" aria-label="Bezorgen of afhalen">
-  {pickup?<p className="cart-delivery-message"><strong>Gratis afhalen gekozen</strong><br/>Remmerdenplein 100, Amsterdam.<br/><small>Kies ook ‘Afhalen’ bij het afrekenen.</small><br/><button type="button" className="cart-change-postcode" onClick={()=>onPickup(false)}>Andere postcode controleren</button></p>:<>
-   <label htmlFor={id}>Jouw bezorgpostcode</label>
-   <input id={id} aria-invalid={invalid||outside} aria-describedby={`${id}-result`} autoComplete="postal-code" name="postal-code" placeholder="1234 AB" maxLength={7} value={postcode} onBlur={()=>setBlurred(true)} onChange={event=>{onVerified(null);setResult(null);setBlurred(false);setPostcode(event.target.value);try{sessionStorage.setItem('pluqr-delivery-postcode',event.target.value);}catch{}}}/>
-   <div id={`${id}-result`} className={`cart-delivery-feedback cart-delivery-feedback-clear${warning?' is-warning':''}${available?' is-available':''}`} role="status" aria-live="polite" aria-atomic="true">
-    {warning?<AlertCircle size={20} aria-hidden="true"/>:available?<CheckCircle2 size={20} aria-hidden="true"/>:null}
-    <div><strong>{heading}</strong><p>{detail}</p></div>
-    {(outside||failed)&&<button type="button" className="cart-outside-pickup" onClick={()=>onPickup(true)}>Kies gratis afhalen</button>}
+ const pickupOnly=pickup&&!!outOfZone;
+ const heading=checking?'Postcode controleren…':formatInvalid?'Ongeldige postcode':invalid?'Postcode niet gevonden':outside?'Buiten ons bezorggebied':failed?'Controle tijdelijk niet beschikbaar':available?'We bezorgen bij jou':'Bezorgen we bij jou?';
+ const detail=checking?'Even geduld.':formatInvalid?'Vul 4 cijfers en 2 letters in, bijvoorbeeld 1106 AK.':invalid?'We vinden geen adres bij deze postcode. Controleer de cijfers en letters.':outside?'Op deze postcode bezorgen we niet. Je kunt wel gratis afhalen in Amsterdam.':failed?'Probeer het opnieuw of kies gratis afhalen.':available?'Je adres vul je in bij het afrekenen.':'Vul je postcode in, we checken het direct.';
+ return <section className="dlv" aria-label="Bezorgen of afhalen">
+  {pickupOnly?<p className="dlv-out-of-zone"><AlertCircle size={16} aria-hidden="true"/><span>We bezorgen niet op <strong>{outOfZone}</strong>, maar je kunt gratis afhalen. <button type="button" onClick={()=>{setOutOfZone(null);setPostcode('');try{sessionStorage.removeItem('pluqr-delivery-postcode');}catch{}onPickup(false);requestAnimationFrame(()=>document.getElementById(id)?.focus());}}>Andere postcode</button></span></p>:<fieldset className="dlv-methods">
+   <legend>Hoe wil je het ontvangen?</legend>
+   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={!pickup} onChange={()=>onPickup(false)}/><Truck size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Bezorgen</strong><small>Op jouw adres</small></span></label>
+   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={pickup} onChange={()=>onPickup(true)}/><Store size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Afhalen</strong><small>Gratis</small></span></label>
+  </fieldset>}
+  {pickup?<div className="dlv-panel">
+   <div className="dlv-pickup">
+    <MapPin size={18} aria-hidden="true"/>
+    <div><strong>{pickupOnly?'Gratis afhalen · ':''}Pretoriusstraat 35</strong><p>1092 EZ Amsterdam</p><small>Kies ook ‘Afhalen’ bij het afrekenen.</small></div>
    </div>
-  </>}
+   <PickupSlotPicker value={pickupSlot} onChange={onPickupSlot}/>
+  </div>:<div className="dlv-panel">
+   <label className="dlv-label" htmlFor={id}>Postcode</label>
+   <div className={`dlv-field${available?' is-ok':''}${warning?' is-warning':''}`}>
+    <input id={id} aria-invalid={invalid||outside} aria-describedby={`${id}-result`} autoComplete="postal-code" name="postal-code" placeholder="1234 AB" maxLength={7} value={postcode} onBlur={()=>setBlurred(true)} onChange={event=>{onVerified(null);setResult(null);setBlurred(false);setPostcode(event.target.value);try{sessionStorage.setItem('pluqr-delivery-postcode',event.target.value);}catch{}}}/>
+    {checking?<Loader2 className="dlv-spin" size={18} aria-hidden="true"/>:available?<CheckCircle2 size={18} aria-hidden="true"/>:warning?<AlertCircle size={18} aria-hidden="true"/>:null}
+   </div>
+   <div id={`${id}-result`} className={`dlv-status${available?' is-ok':''}${warning?' is-warning':''}`} role="status" aria-live="polite" aria-atomic="true">
+    <strong>{heading}</strong> <span>{detail}</span>
+    {failed&&<button type="button" className="dlv-switch" onClick={()=>onPickup(true)}>Kies gratis afhalen →</button>}
+   </div>
+  </div>}
  </section>;
 }

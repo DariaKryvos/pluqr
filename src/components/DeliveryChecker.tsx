@@ -87,5 +87,5 @@ export default function DeliveryChecker({compact=false}:{compact?:boolean}) {
 }
 
 function DeliveryAlternatives({pickup,onPickup}:{pickup:boolean;onPickup:()=>void}){
- return <section className="delivery-alternatives" aria-label="Afhalen"><div className="delivery-alternative"><h3>Gratis afhalen</h3><p>Remmerdenplein 100, Amsterdam.</p><button type="button" className="pickup-choice-button" onClick={onPickup} disabled={pickup}>{pickup?'Afhalen gekozen ✓':'Kies gratis afhalen'}</button><p className="pickup-checkout-hint">Kies ook ‘Afhalen’ bij het afrekenen.</p></div></section>;
+ return <section className="delivery-alternatives" aria-label="Afhalen"><div className="delivery-alternative"><h3>Gratis afhalen</h3><p>Pretoriusstraat 35, 1092 EZ Amsterdam.</p><button type="button" className="pickup-choice-button" onClick={onPickup} disabled={pickup}>{pickup?'Afhalen gekozen ✓':'Kies gratis afhalen'}</button><p className="pickup-checkout-hint">Kies ook ‘Afhalen’ bij het afrekenen.</p></div></section>;
 }

@@ -12,9 +12,10 @@ export async function POST(request: Request) {
     const postcode=body&&typeof body==='object'&&'postcode' in body?body.postcode:undefined;
     const id = await getCartSessionId();
     if (!id) throw new ShopifyError('CART_EMPTY', 'Je winkelmand is nog leeg.', 400);
-    const choice=await validateDeliveryChoice(method,postcode);
+    const pickupSlot=body&&typeof body==='object'&&'pickupSlot' in body?body.pickupSlot:undefined;
+    const choice=await validateDeliveryChoice(method,postcode,pickupSlot);
     if(method){
-      const data=await storefrontQuery<{cartAttributesUpdate:{userErrors:{message:string}[]}}>(`mutation DeliveryPreference($id:ID!,$attributes:[AttributeInput!]!){cartAttributesUpdate(cartId:$id,attributes:$attributes){userErrors{message}}}`,{id,attributes:[{key:'Voorkeur ontvangst',value:method==='pickup'?'Gratis afhalen — Remmerdenplein 100, Amsterdam':'Bezorgen'},{key:'Gecontroleerde bezorgpostcode',value:choice.postcode||'Niet van toepassing — afhalen'}]});
+      const data=await storefrontQuery<{cartAttributesUpdate:{userErrors:{message:string}[]}}>(`mutation DeliveryPreference($id:ID!,$attributes:[AttributeInput!]!){cartAttributesUpdate(cartId:$id,attributes:$attributes){userErrors{message}}}`,{id,attributes:[{key:'Voorkeur ontvangst',value:method==='pickup'?'Gratis afhalen — Pretoriusstraat 35, 1092 EZ Amsterdam':'Bezorgen'},{key:'Afhaalmoment',value:'pickup' in choice?choice.pickup:'Niet van toepassing — bezorgen'},{key:'Gecontroleerde bezorgpostcode',value:choice.postcode||'Niet van toepassing — afhalen'}]});
       if(data.cartAttributesUpdate.userErrors.length)throw new ShopifyError('CART_REJECTED','Je bezorgvoorkeur kon niet worden opgeslagen. Probeer opnieuw.',422);
     }
     return json({checkoutUrl: await getCheckoutUrl(id)});

@@ -11,4 +11,4 @@ export const dynamic='force-dynamic';
 export default async function HomePage(){
  let catalog;
  try{catalog=await getProducts(12);}catch{catalog=undefined;}
- return <CartProvider><JsonLd data={homepageSchema(catalog?.products||[])}/><a className="skip-content" href="#producten">Skip animation</a><div className="opening-header"><DeliveryChecker/><Navbar/></div><main><ScrollExperience/><EditorialSection initialCatalog={catalog}/></main><FloatingOrderButton/></CartProvider>;}
+ return <CartProvider><JsonLd data={homepageSchema(catalog?.products||[])}/><a className="skip-content" href="#producten">Skip animation</a><div className="opening-header"><DeliveryChecker/><Navbar dark/></div><main><ScrollExperience/><EditorialSection initialCatalog={catalog}/></main><FloatingOrderButton/></CartProvider>;}
