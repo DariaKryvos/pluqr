@@ -23,7 +23,7 @@ export async function addCartLines(cartId: string | null, lines: {merchandiseId:
   if (!data.cartLinesAdd.cart) return addCartLines(null, lines);
   return result(data.cartLinesAdd);
 }
-export async function updateCartLines(cartId: string, lines: {id: string; quantity: number; attributes?: {key:string;value:string}[]}[]) {
+export async function updateCartLines(cartId: string, lines: {id: string; quantity: number; merchandiseId?: string; attributes?: {key:string;value:string}[]}[]) {
   if(lines.some(line=>line.attributes)){
     const cart=await getCart(cartId);
     lines=lines.map(line=>{
@@ -40,7 +40,6 @@ export async function removeCartLines(cartId: string, lineIds: string[]) {
   const data = await storefrontQuery<{cartLinesRemove: CartMutationResult}>(CART_REMOVE, {cartId, lineIds});
   return result(data.cartLinesRemove);
 }
-
 function normalizeCart(cart:ShopifyCart):ShopifyCart{
  if(!cart.lines)return cart;
  return {...cart,lines:{...cart.lines,nodes:cart.lines.nodes.map(line=>{

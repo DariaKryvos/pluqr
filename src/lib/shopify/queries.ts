@@ -1,5 +1,6 @@
 const IMAGE = `url altText width height`;
-const VARIANT = `id title availableForSale selectedOptions { name value } price { amount currencyCode }`;
+const MONEY = `amount currencyCode`;
+const VARIANT = `id title availableForSale selectedOptions { name value } price { ${MONEY} } compareAtPrice { ${MONEY} }`;
 const PRODUCT = `
   id handle title description availableForSale
   featuredImage { ${IMAGE} }
@@ -15,10 +16,12 @@ export const PRODUCT_QUERY = `query Product($handle: String!) { product(handle: 
 export const SHOP_QUERY = `query Shop { shop { name description primaryDomain { url } } }`;
 const CART = `
   id totalQuantity
-  cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } subtotalAmountEstimated totalAmountEstimated }
+  cost { subtotalAmount { ${MONEY} } totalAmount { ${MONEY} } subtotalAmountEstimated totalAmountEstimated }
+  discountAllocations { discountedAmount { ${MONEY} } }
   lines(first: 100) { nodes {
-    id quantity attributes { key value } cost { totalAmount { amount currencyCode } }
-    merchandise { ... on ProductVariant { ${VARIANT} product { id title handle packCountMetafield:metafield(namespace:"custom",key:"pack_count") { value } featuredImage { ${IMAGE} } } } }
+    id quantity attributes { key value } cost { subtotalAmount { ${MONEY} } totalAmount { ${MONEY} } }
+    discountAllocations { discountedAmount { ${MONEY} } }
+    merchandise { ... on ProductVariant { ${VARIANT} product { id title handle variants(first: 20) { nodes { id title availableForSale } } packCountMetafield:metafield(namespace:"custom",key:"pack_count") { value } featuredImage { ${IMAGE} } } } }
   } pageInfo { hasNextPage endCursor } }
 `;
 const RESULT = `cart { ${CART} } userErrors { code field message } warnings { code message target }`;

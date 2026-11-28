@@ -63,6 +63,9 @@ test('cart input accepts variant IDs and bounded integers; ignores client prices
  assert.throws(()=>parseAddLines({lines:[]}));
  assert.throws(()=>parseAddLines({lines:Array(51).fill(line)}));
  assert.deepEqual(parseUpdateLines({lines:[{id,quantity:0}]}),[{id,quantity:0}]);
+ // Switching the filling swaps the line to another variant of the product.
+ assert.deepEqual(parseUpdateLines({lines:[{id,quantity:2,merchandiseId:line.merchandiseId}]}),[{id,quantity:2,merchandiseId:line.merchandiseId}]);
+ assert.throws(()=>parseUpdateLines({lines:[{id,quantity:2,merchandiseId:'gid://shopify/Product/123'}]}));
  assert.deepEqual(parseRemoveLines({lineIds:[id]}),[id]);
  assert.throws(()=>parseRemoveLines({lineIds:['gid://shopify/Cart/123']}));
 });

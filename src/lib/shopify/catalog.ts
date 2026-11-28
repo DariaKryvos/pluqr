@@ -21,5 +21,12 @@ function normalizeProduct(product:ShopifyProduct):ShopifyProduct{
  const raw=product.packCountMetafield?.value;
  const count=raw?Number(raw):pack?.count;
  const featuredImage=pack&&count===pack.count?{url:pack.photo,altText:`${count} oliebollen op een bord — ${title}`,width:1280,height:1280}:product.featuredImage;
- return {...product,title,featuredImage,...(count&&Number.isInteger(count)&&count>0&&count<=1000?{packCount:count}:{})};
+ return previewSale({...product,title,featuredImage,...(count&&Number.isInteger(count)&&count>0&&count<=1000?{packCount:count}:{})});
+}
+
+// TEMPORARY sale preview: shows the Party pack as €49,99 → €39,99 (−20%). Shopify is not changed.
+// Remove this function and the previewSale(...) call above to undo.
+function previewSale(product:ShopifyProduct):ShopifyProduct{
+ if(product.handle!=='party-pack')return product;
+ return {...product,variants:{...product.variants,nodes:product.variants.nodes.map(variant=>({...variant,compareAtPrice:{amount:'49.99',currencyCode:variant.price.currencyCode}}))}};
 }

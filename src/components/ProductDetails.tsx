@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { productPath } from '../lib/seo/site';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Minus, Plus, ShoppingBag } from 'lucide-react';
-import { formatMoney } from '../lib/shopify/money';
+import { formatMoney, saleLabel } from '../lib/shopify/money';
 import type { ShopifyProduct } from '../lib/shopify/types';
 import { useCart } from './CartProvider';
 import ProductShare from './ProductShare';
@@ -28,6 +28,7 @@ export default function ProductDetails({product,related,headingLevel='h2',onAdde
  const [flavour,setFlavour]=useState(productFlavour||flavourLabels[0]);
  const image=product.featuredImage;
  const price=variant?.price||product.priceRange.minVariantPrice;
+ const was=variant?.compareAtPrice&&Number(variant.compareAtPrice.amount)>Number(price.amount)?variant.compareAtPrice:null;
  async function addSelection(){
   if(!variant)return;
   const success=await add(variant.id,quantity,hasFlavourVariants?undefined:flavour);
@@ -35,7 +36,7 @@ export default function ProductDetails({product,related,headingLevel='h2',onAdde
   setAdded(true);
   onAdded?.();
  }
- return <><div className={`product-detail-layout${minimal?' quick-order-layout':''}`}><div className="product-detail-photo"><img src={image?.url||'/videos/oliebol-slicing-poster.webp'} alt={image?.altText||product.title} width={image?.width||1280} height={image?.height||720}/>{!minimal&&<span>Vegan · Glutenvrij · Vers gebakken</span>}</div><div className="product-detail-content">{!minimal&&<p className="scene-eyebrow">PLUQR · Mijn winkel</p>}<Heading ref={title} tabIndex={-1} id="product-dialog-title">{product.title}</Heading><p className="product-detail-price">{formatMoney(price)} <span>{price.currencyCode}</span></p>{product.packCount&&<p className="detail-pack-summary">{product.packCount} oliebollen · {formatMoney({...price,amount:String(Number(price.amount)/product.packCount)})} per stuk</p>}{!minimal&&<p className="product-detail-description">{product.description}</p>}
+ return <><div className={`product-detail-layout${minimal?' quick-order-layout':''}`}><div className="product-detail-photo"><img src={image?.url||'/videos/oliebol-slicing-poster.webp'} alt={image?.altText||product.title} width={image?.width||1280} height={image?.height||720}/>{!minimal&&<span>Vegan · Glutenvrij · Vers gebakken</span>}</div><div className="product-detail-content">{!minimal&&<p className="scene-eyebrow">PLUQR · Mijn winkel</p>}<Heading ref={title} tabIndex={-1} id="product-dialog-title">{product.title}</Heading><p className="product-detail-price">{was&&<><s className="price-was"><span className="sr-only">Was </span>{formatMoney(was)}</s> <span className="sr-only">Nu </span></>}{formatMoney(price)} <span>{price.currencyCode}</span>{was&&<span className="sale-badge is-inline">{saleLabel&&<small>{saleLabel}</small>}−{Math.round((1-Number(price.amount)/Number(was.amount))*100)}%<span className="sr-only"> korting</span></span>}</p>{product.packCount&&<p className="detail-pack-summary">{product.packCount} oliebollen · {formatMoney({...price,amount:String(Number(price.amount)/product.packCount)})} per stuk</p>}{!minimal&&<p className="product-detail-description">{product.description}</p>}
   {(product.variants.nodes.length>1||variant?.title!=='Default Title')&&product.variants.nodes.length>0&&<fieldset className="product-options"><legend>Variatie</legend><div className="variation-options">{product.variants.nodes.map(option=><label key={option.id} className={variantId===option.id?'is-active':''}><input type="radio" name="product-variant" value={option.id} checked={variantId===option.id} disabled={!option.availableForSale||busy} onChange={()=>{setVariantId(option.id);setAdded(false);}}/><span>{option.title}{!option.availableForSale?' · Uitverkocht':''}</span></label>)}</div></fieldset>}
   {!hasFlavourVariants&&<fieldset className="product-options"><legend>Variatie</legend><div className="variation-options">{flavourLabels.map(label=><label key={label} className={flavour===label?'is-active':''}><input type="radio" name="product-flavour" checked={flavour===label} disabled={busy} onChange={()=>{setFlavour(label);setAdded(false);}}/><span>{label}</span></label>)}</div></fieldset>}
   <div className="product-quantity-row"><div><span className="detail-field-label" id="quantity-label">Aantal</span><div className="quantity-control"><button aria-label="Eén minder" disabled={quantity<=1||busy} onClick={()=>{setQuantity(value=>value-1);setAdded(false);}}><Minus size={14}/></button><output aria-labelledby="quantity-label">{quantity}</output><button aria-label="Eén meer" disabled={quantity>=99||busy} onClick={()=>{setQuantity(value=>value+1);setAdded(false);}}><Plus size={14}/></button></div></div><span className="detail-subtotal">{formatMoney(price,quantity)}</span></div>

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
-import {AlertCircle,CheckCircle2,Loader2,MapPin,Store,Truck} from 'lucide-react';
+import {AlertCircle,CheckCircle2,Clock,Loader2,MapPin,Store,Truck} from 'lucide-react';
 import type {DeliveryResult} from '../lib/delivery/check';
 import PickupSlotPicker,{type PickupSlot} from './PickupSlotPicker';
 interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void;pickupSlot:PickupSlot|null;onPickupSlot:(slot:PickupSlot|null)=>void}
@@ -69,6 +69,7 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSl
     <strong>{heading}</strong> <span>{detail}</span>
     {failed&&<button type="button" className="dlv-switch" onClick={()=>choose(true)}>Kies gratis afhalen →</button>}
    </div>
+   <p className="dlv-delivery-time"><Clock size={15} aria-hidden="true"/><span>We bezorgen tussen <strong>13:00 en 19:00</strong>. De bezorger belt je vooraf om het tijdstip door te geven.</span></p>
   </div>}
  </section>;
 }
