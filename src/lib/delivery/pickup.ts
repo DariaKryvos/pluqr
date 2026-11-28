@@ -6,7 +6,7 @@ export const pickupSchedule = {
   slotMinutes: 30,
   // A slot must start at least this long after the order, so there is time to bake.
   leadMinutes: 120,
-  hours: ['10:00', '18:00'] as Hours,
+  hours: ['09:00', '15:00'] as Hours,
   // Season 2026: weeks 45–47 Friday, 48–51 Tuesday and Friday, week 52 on 22 and 26 December, week 53 on 29–31 December.
   // Every other date is closed for pickup.
   dates: [
@@ -16,7 +16,7 @@ export const pickupSchedule = {
     '2026-12-29', '2026-12-30', '2026-12-31',
   ],
   // Dates with different opening hours than `hours`.
-  specialHours: { '2026-12-29': ['09:00', '18:00'], '2026-12-30': ['09:00', '18:00'], '2026-12-31': ['08:00', '16:00'] } as Record<string, Hours>,
+  specialHours: {} as Record<string, Hours>,
 } as const;
 
 export interface PickupDay { date: string; label: string; slots: string[] }

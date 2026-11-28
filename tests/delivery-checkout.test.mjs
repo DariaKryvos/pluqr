@@ -21,6 +21,9 @@ test('pickup needs a moment from the published schedule',async()=>{
 });
 test('the schedule offers only the season dates, keeps lead time and respects Amsterdam time',()=>{
  const dates=pickupDays(new Date('2026-11-01T08:00:00Z')).map(day=>day.date);
+ // Every pickup day runs 09:00–15:00, so the last half-hour slot starts at 14:30.
+ const days=pickupDays(new Date('2026-11-01T08:00:00Z'));
+ assert.ok(days.every(day=>day.slots[0]==='09:00'&&day.slots.at(-1)==='14:30'&&day.slots.length===12));
  assert.deepEqual(dates,['2026-11-06','2026-11-13','2026-11-20','2026-11-24','2026-11-27','2026-12-01','2026-12-04','2026-12-08','2026-12-11','2026-12-15','2026-12-18','2026-12-22','2026-12-26','2026-12-29','2026-12-30','2026-12-31']);
  // 31 December 2026, 15:00 in Amsterdam: the last slots are too soon and the season is over.
  assert.deepEqual(pickupDays(new Date('2026-12-31T14:00:00Z')),[]);

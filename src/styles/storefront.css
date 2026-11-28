@@ -691,7 +691,7 @@ body{font-family:var(--control-font)}
 .dlv-out-of-zone button{margin-left:4px;padding:0;border:0;border-bottom:1px solid #ad986f;background:none;color:#153f20;font:600 12px/1.4 var(--control-font)}
 /* Cart: pickup day and time */
 .dlv-pickup p{margin:2px 0 6px}
-.dlv-slots{margin-top:16px;padding-top:16px;border-top:1px solid #153f201a}
+.dlv-slots{margin-top:16px;padding-top:16px;border-top:1px solid #153f201a;scroll-margin-top:16px}
 .dlv-slots fieldset{margin:0 0 14px;padding:0;border:0;min-width:0}
 .dlv-slots legend.dlv-label{padding:0}
 .dlv-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none}
@@ -766,3 +766,5 @@ body{font-family:var(--control-font)}
 .opening-header:has(+main .cinematic-scene) .cinema-nav :is(.nav-menu-button,.nav-cart-button){color:#153f20;border-color:#153f2040}
 .opening-header:has(+main .cinematic-scene) .nav-cart-button>span{background:#153f20;color:#ffffff}
 body .floating-order-button.is-over-story,body .floating-order-button.is-over-story:hover{background:#153f20;color:#ffffff;border-color:#153f20}
+/* Breathing room between the cart total and the checkout button. */
+.basket-total+.basket-note,.basket-total+.basket-checkout-button{margin-top:16px}

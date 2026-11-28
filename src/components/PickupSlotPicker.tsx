@@ -1,12 +1,13 @@
 'use client';
-import {useEffect,useId,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Clock} from 'lucide-react';
 import {dayLabel,formatPickupSlot,pickupDays,type PickupDay} from '../lib/delivery/pickup';
 export interface PickupSlot{date:string;time:string}
-interface Props{value:PickupSlot|null;onChange:(slot:PickupSlot|null)=>void}
+interface Props{value:PickupSlot|null;onChange:(slot:PickupSlot|null)=>void;reveal?:boolean}
 const weekdays=['ma','di','wo','do','vr','za','zo'];
-export default function PickupSlotPicker({value,onChange}:Props){
+export default function PickupSlotPicker({value,onChange,reveal=false}:Props){
  const id=useId();
+ const root=useRef<HTMLDivElement>(null);
  // Slots depend on the current time, so they are worked out in the browser after mount.
  const [days,setDays]=useState<PickupDay[]|null>(null);
  const [date,setDate]=useState(value?.date);
@@ -17,6 +18,10 @@ export default function PickupSlotPicker({value,onChange}:Props){
   setMonth((next.find(day=>day.date===value?.date)??next[0])?.date.slice(0,7));
  // Recalculate only when the picker opens; the server rechecks the moment at checkout.
  },[]);
+ // The calendar exists only once the days are known, so scroll to it from here.
+ useEffect(()=>{
+  if(reveal&&days?.length)root.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ },[days]);
  if(!days)return null;
  if(!days.length||!month)return <p className="dlv-slot-empty">Er zijn op dit moment geen afhaalmomenten beschikbaar.</p>;
  const open=new Map(days.map(day=>[day.date,day]));
@@ -27,7 +32,7 @@ export default function PickupSlotPicker({value,onChange}:Props){
  const length=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
  const cells=Array.from({length},(_,index)=>`${month}-${String(index+1).padStart(2,'0')}`);
  const day=date?open.get(date):undefined;
- return <div className="dlv-slots">
+ return <div ref={root} className="dlv-slots">
   <div className="dlv-calendar" role="group" aria-labelledby={`${id}-month`}>
    <div className="dlv-calendar-head">
     <button type="button" aria-label="Vorige maand" disabled={monthIndex<=0} onClick={()=>setMonth(months[monthIndex-1])}><ChevronLeft size={16} aria-hidden="true"/></button>

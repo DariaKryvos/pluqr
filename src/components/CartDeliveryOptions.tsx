@@ -12,6 +12,9 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSl
  const [blurred,setBlurred]=useState(false);
  // A postcode outside the zone leaves pickup as the only option until the customer changes it.
  const [outOfZone,setOutOfZone]=useState<string|null>(null);
+ // Only a customer choosing pickup scrolls to the calendar, not a cart that opens with pickup already set.
+ const [reveal,setReveal]=useState(false);
+ function choose(value:boolean){setReveal(value);onPickup(value);}
  // The parent recreates onPickup every render, so the check effect reads it through a ref.
  const choosePickup=useRef(onPickup);
  useEffect(()=>{choosePickup.current=onPickup;});
@@ -45,17 +48,17 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSl
  const heading=checking?'Postcode controleren…':formatInvalid?'Ongeldige postcode':invalid?'Postcode niet gevonden':outside?'Buiten ons bezorggebied':failed?'Controle tijdelijk niet beschikbaar':available?'We bezorgen bij jou':'Bezorgen we bij jou?';
  const detail=checking?'Even geduld.':formatInvalid?'Vul 4 cijfers en 2 letters in, bijvoorbeeld 1106 AK.':invalid?'We vinden geen adres bij deze postcode. Controleer de cijfers en letters.':outside?'Op deze postcode bezorgen we niet. Je kunt wel gratis afhalen in Amsterdam.':failed?'Probeer het opnieuw of kies gratis afhalen.':available?'Je adres vul je in bij het afrekenen.':'Vul je postcode in, we checken het direct.';
  return <section className="dlv" aria-label="Bezorgen of afhalen">
-  {pickupOnly?<p className="dlv-out-of-zone"><AlertCircle size={16} aria-hidden="true"/><span>We bezorgen niet op <strong>{outOfZone}</strong>, maar je kunt gratis afhalen. <button type="button" onClick={()=>{setOutOfZone(null);setPostcode('');try{sessionStorage.removeItem('pluqr-delivery-postcode');}catch{}onPickup(false);requestAnimationFrame(()=>document.getElementById(id)?.focus());}}>Andere postcode</button></span></p>:<fieldset className="dlv-methods">
+  {pickupOnly?<p className="dlv-out-of-zone"><AlertCircle size={16} aria-hidden="true"/><span>We bezorgen niet op <strong>{outOfZone}</strong>, maar je kunt gratis afhalen. <button type="button" onClick={()=>{setOutOfZone(null);setPostcode('');try{sessionStorage.removeItem('pluqr-delivery-postcode');}catch{}choose(false);requestAnimationFrame(()=>document.getElementById(id)?.focus());}}>Andere postcode</button></span></p>:<fieldset className="dlv-methods">
    <legend>Hoe wil je het ontvangen?</legend>
-   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={!pickup} onChange={()=>onPickup(false)}/><Truck size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Bezorgen</strong><small>Op jouw adres</small></span></label>
-   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={pickup} onChange={()=>onPickup(true)}/><Store size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Afhalen</strong><small>Gratis</small></span></label>
+   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={!pickup} onChange={()=>choose(false)}/><Truck size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Bezorgen</strong><small>Op jouw adres</small></span></label>
+   <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={pickup} onChange={()=>choose(true)}/><Store size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Afhalen</strong><small>Gratis</small></span></label>
   </fieldset>}
   {pickup?<div className="dlv-panel">
    <div className="dlv-pickup">
     <MapPin size={18} aria-hidden="true"/>
     <div><strong>{pickupOnly?'Gratis afhalen · ':''}Pretoriusstraat 35</strong><p>1092 EZ Amsterdam</p><small>Kies ook ‘Afhalen’ bij het afrekenen.</small></div>
    </div>
-   <PickupSlotPicker value={pickupSlot} onChange={onPickupSlot}/>
+   <PickupSlotPicker value={pickupSlot} onChange={onPickupSlot} reveal={reveal}/>
   </div>:<div className="dlv-panel">
    <label className="dlv-label" htmlFor={id}>Postcode</label>
    <div className={`dlv-field${available?' is-ok':''}${warning?' is-warning':''}`}>
@@ -64,7 +67,7 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSl
    </div>
    <div id={`${id}-result`} className={`dlv-status${available?' is-ok':''}${warning?' is-warning':''}`} role="status" aria-live="polite" aria-atomic="true">
     <strong>{heading}</strong> <span>{detail}</span>
-    {failed&&<button type="button" className="dlv-switch" onClick={()=>onPickup(true)}>Kies gratis afhalen →</button>}
+    {failed&&<button type="button" className="dlv-switch" onClick={()=>choose(true)}>Kies gratis afhalen →</button>}
    </div>
   </div>}
  </section>;
