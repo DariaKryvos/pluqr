@@ -57,7 +57,7 @@ export default function Navbar({dark=false}:{dark?:boolean}) {
  useEffect(() => { const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape' && open)close();};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[open]);
  // The menu is rendered on <body> so it covers the whole screen above every pinned scene.
  const overlay=open&&createPortal(<div id="site-menu" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu">
-  <div className="menu-overlay-top" onClick={event=>{if((event.target as Element).closest('.brand-logo'))setOpen(false);}}><BrandLogo className="brand-logo-inverse"/><button ref={closeButton} type="button" className="menu-overlay-close" aria-label="Menu sluiten" onClick={close}><X size={22} aria-hidden="true"/></button></div>
+  <div className="menu-overlay-top" onClick={event=>{if((event.target as Element).closest('.brand-logo'))setOpen(false);}}><BrandLogo dark/><button ref={closeButton} type="button" className="menu-overlay-close" aria-label="Menu sluiten" onClick={close}><X size={22} aria-hidden="true"/></button></div>
   <nav aria-label="Hoofdnavigatie"><ol className="menu-overlay-links">{links.map(([href,label],index)=><li key={href} style={{'--i':index} as React.CSSProperties}><a href={href} onClick={()=>setOpen(false)}>{label}</a></li>)}</ol></nav>
   <div className="menu-overlay-footer">
    <a className="menu-overlay-cta" href="/#producten" onClick={()=>setOpen(false)}>Bestel oliebollen <ArrowRight size={18} aria-hidden="true"/></a>

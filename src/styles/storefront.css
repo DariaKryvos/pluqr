@@ -643,8 +643,8 @@ body{font-family:var(--control-font)}
 /* Off-white page behind the story; the video's soft mask fades its beige backdrop into it. */
 :root{--story-bg:#faf7f2}
 .cinematic-scene,.opening-header+main:has(.cinematic-scene),.pin-spacer:has(>.cinematic-scene){background:var(--story-bg)}
-.opening-header:has(+main .cinematic-scene),.opening-header:has(+main .cinematic-scene) .cinema-nav,.opening-header:has(+main .cinematic-scene) .delivery-topbar,.opening-header:has(+main .cinematic-scene)::after{background:var(--story-bg)}
-.opening-header:has(+main .cinematic-scene) .delivery-banner.delivery-topbar.minimal-delivery-bar{background:linear-gradient(#ad986f18,#ad986f18),var(--story-bg)}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)),.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .cinema-nav,.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .delivery-topbar,.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page))::after{background:var(--story-bg)}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .delivery-banner.delivery-topbar.minimal-delivery-bar{background:linear-gradient(#ad986f18,#ad986f18),var(--story-bg)}
 
 /* Cart: delivery or pickup choice */
 .dlv{margin:24px 0;color:#153f20}
@@ -758,13 +758,13 @@ body{font-family:var(--control-font)}
 .opening-header+main .cinematic-scene .scene-hero .scene-eyebrow::before{background:linear-gradient(90deg,transparent,var(--story-accent))}
 .opening-header+main .cinematic-scene .scene-hero .scene-eyebrow::after{background:linear-gradient(90deg,var(--story-accent),transparent)}
 .opening-header+main .cinematic-scene .story-video-start{background:#153f20;border-color:#153f20;color:#ffffff}
-.opening-header:has(+main .cinematic-scene) .delivery-banner.delivery-topbar.minimal-delivery-bar{background:linear-gradient(#ffffff26,#ffffff26),var(--story-bg);color:#153f20;border-bottom-color:#153f201f}
-.opening-header:has(+main .cinematic-scene) .minimal-delivery-row>svg{color:#7a5a26}
-.opening-header:has(+main .cinematic-scene) .minimal-delivery-edit{color:#153f20;border-color:#153f2059;background:#ffffff40}
-.opening-header:has(+main .cinematic-scene) .minimal-delivery-edit:hover{background:#ffffff80}
-.opening-header:has(+main .cinematic-scene) .delivery-topbar .delivery-topbar-action{color:#153f20;border-color:#153f2059}
-.opening-header:has(+main .cinematic-scene) .cinema-nav :is(.nav-menu-button,.nav-cart-button){color:#153f20;border-color:#153f2040}
-.opening-header:has(+main .cinematic-scene) .nav-cart-button>span{background:#153f20;color:#ffffff}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .delivery-banner.delivery-topbar.minimal-delivery-bar{background:linear-gradient(#ffffff26,#ffffff26),var(--story-bg);color:#153f20;border-bottom-color:#153f201f}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .minimal-delivery-row>svg{color:#7a5a26}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .minimal-delivery-edit{color:#153f20;border-color:#153f2059;background:#ffffff40}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .minimal-delivery-edit:hover{background:#ffffff80}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .delivery-topbar .delivery-topbar-action{color:#153f20;border-color:#153f2059}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .cinema-nav :is(.nav-menu-button,.nav-cart-button){color:#153f20;border-color:#153f2040}
+.opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .nav-cart-button>span{background:#153f20;color:#ffffff}
 body .floating-order-button.is-over-story,body .floating-order-button.is-over-story:hover{background:#153f20;color:#ffffff;border-color:#153f20}
 /* Breathing room between the cart total and the checkout button. */
 .basket-total+.basket-note,.basket-total+.basket-checkout-button{margin-top:16px}
@@ -788,9 +788,11 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
    edges fade into it so there is no hard line. */
 @media(max-width:1024px){
  .opening-header+main .cinematic-scene,.pin-spacer:has(>.cinematic-scene){background:#c2ad99}
- .opening-header+main .cinematic-scene .product-stage{width:100%;height:auto;aspect-ratio:16/9}
- .opening-header+main .cinematic-scene .product-stage video{-webkit-mask-image:linear-gradient(transparent,#0000001a 6%,#00000080 15%,#000000d9 23%,#000 30%,#000 70%,#000000d9 77%,#00000080 85%,#0000001a 94%,transparent);mask-image:linear-gradient(transparent,#0000001a 6%,#00000080 15%,#000000d9 23%,#000 30%,#000 70%,#000000d9 77%,#00000080 85%,#0000001a 94%,transparent)}
+ /* Wider than the screen so the video is taller; the sides run off-screen. */
+ .opening-header+main .cinematic-scene .product-stage{width:130%;height:auto;aspect-ratio:16/9}
+ .opening-header+main .cinematic-scene .product-stage video{-webkit-mask-image:linear-gradient(transparent,#0000001a 4%,#00000080 10%,#000000d9 16%,#000 22%,#000 78%,#000000d9 84%,#00000080 90%,#0000001a 96%,transparent);mask-image:linear-gradient(transparent,#0000001a 4%,#00000080 10%,#000000d9 16%,#000 22%,#000 78%,#000000d9 84%,#00000080 90%,#0000001a 96%,transparent)}
 }
+@media(max-width:760px){.opening-header+main .cinematic-scene .product-stage{width:160%}}
 /* Filling dropdown on a cart line: always opens below the field. */
 .cart-flavour-select{position:relative;display:flex;align-items:center;gap:8px;margin:7px 0 10px;font:400 12px/1.5 var(--control-font);color:#153f20}
 .cart-flavour-select-button{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:170px;max-width:100%;min-height:36px;padding:7px 12px 7px 14px;border:1px solid #ad986f55;border-radius:8px;background:#ffffff;color:#153f20;font:400 12px/1.5 var(--control-font);text-align:left;cursor:pointer}
@@ -931,20 +933,12 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
  .opening-header+main .cinematic-scene .story-closing::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8e0 0%,#fffdf8a6 45%,#fffdf833 70%,transparent 84%)}
  .opening-header+main .cinematic-scene .story-closing .story-closing-description{font-size:14px;font-weight:500}
 }
-/* Large screens: after the cut the video shrinks into a framed picture on the Christmas background.
-   --open is animated from 0 to 1 by the scroll timeline. */
+/* Large screens: the opened oliebol is filmed on light grey, so the ingredient heading and closing text are green and deep gold with a light halo. */
 @media(min-width:1025px){
- .opening-header+main .cinematic-scene .product-stage{scale:calc(1 - .38 * var(--open,0))}
- .opening-header+main .cinematic-scene .product-stage video{border-radius:calc(46px * var(--open,0));box-shadow:0 30px 80px rgb(21 63 32 / calc(.28 * var(--open,0))),0 4px 14px rgb(21 63 32 / calc(.12 * var(--open,0)))}
- /* The ingredient heading and closing text now sit on the off-white, so they are green and deep gold with a light halo. */
- .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing)::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8e6 0%,#fffdf8b3 45%,#fffdf840 70%,transparent 84%)}
+ .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing)::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8d9 0%,#fffdf899 45%,#fffdf833 70%,transparent 84%)}
  .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing) :is(h2,h2 span,.scene-eyebrow,.story-closing-description){color:#153f20;-webkit-text-fill-color:#153f20;text-shadow:0 0 16px #fffdf8,0 0 4px #fffdf8}
- .opening-header+main .cinematic-scene :is(.ingredient-intro .story-gold-accent,.story-closing .story-gold-accent,.ingredient-intro .scene-eyebrow){color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
+ .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing) :is(h2 .story-gold-accent,.scene-eyebrow),.opening-header+main .cinematic-scene .ingredient-orbit .ingredient-intro h2 .story-gold-accent{color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
  .opening-header+main .cinematic-scene .story-closing-rule{background:#9a7a3c}
-}
-@media(min-width:1025px){
- .opening-header+main .cinematic-scene .product-stage{translate:-50% calc(-50% + 5svh * var(--open,0))}
- .opening-header+main .cinematic-scene .ingredient-orbit .ingredient-intro h2 .story-gold-accent,.opening-header+main .cinematic-scene .story-closing h2 .story-gold-accent{color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
 }
 /* Navigation. Large screens: logo on the left with the main links beside it, cart on the right. */
 .nav-inline{display:none}
@@ -956,7 +950,7 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
  .cinema-nav .nav-inline a{position:relative;padding:8px 0;color:#ffffff;font:500 15px/1.2 var(--control-font);letter-spacing:.01em}
  .cinema-nav .nav-inline a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
  .cinema-nav .nav-inline a:hover::after,.cinema-nav .nav-inline a:focus-visible::after{transform:scaleX(1)}
- .opening-header:has(+main .cinematic-scene) .cinema-nav .nav-inline a{color:#153f20}
+ .opening-header:is(:has(+main .cinematic-scene),:has(+main.about-page)) .cinema-nav .nav-inline a{color:#153f20}
  .cinema-nav>.nav-right{grid-column:3}
 }
 /* Smaller screens: a full-screen menu in deep green with large serif links. */
@@ -997,8 +991,26 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 .opening-header+main .cinematic-scene :is(.scene-hero .scene-eyebrow,.slice-copy .scene-eyebrow,.ingredient-intro .scene-eyebrow){font-family:var(--control-font);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
 @media(max-width:1024px){.opening-header+main .cinematic-scene :is(.scene-hero .scene-eyebrow,.slice-copy .scene-eyebrow,.ingredient-intro .scene-eyebrow){font-size:11px}}
 .menu-overlay-links a{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(24px,6.6vw,38px)}
+/* Menu overlay in the light page colours: off-white with green text and gold accents. */
+.menu-overlay{color:#153f20;background:radial-gradient(circle at 88% 8%,#e9c77a33,transparent 32%),radial-gradient(circle at 6% 92%,#e9c77a24,transparent 36%),radial-gradient(#9a7a3c1f 1px,transparent 1.6px) 0 0/28px 28px,var(--story-bg)}
+.menu-overlay-close{border-color:#153f2040;color:#153f20}
+.menu-overlay-close:hover{background:#153f200d;border-color:#153f2080}
+.menu-overlay-links{border-top-color:#153f201f}
+.menu-overlay-links a{color:#153f20;border-bottom-color:#153f201f}
+.menu-overlay-links a:hover,.menu-overlay-links a:focus-visible{color:#9a7a3c}
+.menu-overlay-cta{background:#153f20;color:#ffffff}
+.menu-overlay-cta:hover{background:#10351b}
+.menu-overlay-contact{color:#153f20cc}
+.menu-overlay-contact svg{color:#9a7a3c}
+.menu-overlay-contact a{text-decoration-color:#153f2040}
+.menu-overlay-social a{border-color:#153f2033;color:#153f20}
+.menu-overlay-social a:hover,.menu-overlay-social a:focus-visible{background:#153f20;border-color:#153f20;color:#ffffff}
 @media(min-width:1025px){.cinema-nav .nav-inline a{font:600 17px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.12em}}
 /* Inline menu links: the clean sans-serif, normal case. */
 @media(min-width:1025px){.cinema-nav .nav-inline a{font:500 15px/1.2 var(--control-font);text-transform:none;letter-spacing:.01em}}
 /* The order button below the story uses the same green as over the story. */
 body .floating-order-button,body .floating-order-button:hover{background:#153f20;color:#ffffff;border-color:#153f20}
+/* One heading voice across the whole site, matching the story:
+   large headings in Cormorant semibold capitals, small labels in Inter semibold. */
+:is(#collection-title,#purchase-help-title,#ingredients-title,#basket-title,#product-dialog-title,#related-title,#about-story-title,.about-hero h1){font-family:var(--serif);font-weight:600;font-style:normal;text-transform:uppercase;letter-spacing:.02em}
+:is(.ingredient-catalog h3,.business-details h3){font-weight:600}
