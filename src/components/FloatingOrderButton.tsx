@@ -9,7 +9,7 @@ export default function FloatingOrderButton(){
   let frame=0;
   const update=()=>{
    frame=0;
-   const products=document.querySelector('.shop-grid');
+   const products=document.getElementById('producten');
    const productRect=products?.getBoundingClientRect();
    setProductsVisible(!!productRect&&productRect.bottom>120&&productRect.top<window.innerHeight-60);
    const scene=document.querySelector('.cinematic-scene');

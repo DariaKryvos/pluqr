@@ -16,5 +16,5 @@ export const metadata: Metadata = {
   twitter:{card:'summary_large_image',title:site.title,description:site.description,images:[{url:'/pluqr-social.jpg',alt:'Verse oliebollen van PLUQR'}]},
   formatDetection:{telephone:false},
 };
-export const viewport: Viewport = {themeColor:'#153f20'};
+export const viewport: Viewport = {themeColor:'#faf7f2'};
 export default function RootLayout({children}:{children:ReactNode}) { return <html lang="nl" className={`${inter.variable} ${cormorant.variable}`}><body>{children}</body></html>; }
