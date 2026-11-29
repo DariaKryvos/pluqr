@@ -9,14 +9,14 @@ export default function FloatingOrderButton(){
   let frame=0;
   const update=()=>{
    frame=0;
-   const products=document.getElementById('producten');
-   const productRect=products?.getBoundingClientRect();
-   setProductsVisible(!!productRect&&productRect.bottom>120&&productRect.top<window.innerHeight-60);
    const scene=document.querySelector('.cinematic-scene');
-   if(!scene){setOverStory(false);return;}
-   const rect=scene.getBoundingClientRect();
+   const rect=scene?.getBoundingClientRect();
    const y=window.innerHeight-80;
-   setOverStory(rect.top<=y&&rect.bottom>=y);
+   const story=!!rect&&rect.top<=y&&rect.bottom>=y;
+   setOverStory(story);
+   // Hidden from the end of the story until the product cards have scrolled past.
+   const cards=document.querySelector('.shop-grid')?.getBoundingClientRect();
+   setProductsVisible(!!rect&&!!cards&&!story&&rect.bottom<y&&cards.bottom>120);
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
   update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
