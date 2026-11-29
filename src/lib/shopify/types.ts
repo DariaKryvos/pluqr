@@ -22,7 +22,7 @@ export interface CartLine {
   attributes?: {key:string;value:string}[];
   id: string; quantity: number; cost: { subtotalAmount?: Money; totalAmount: Money };
   discountAllocations?: DiscountAllocation[];
-  merchandise: ShopifyVariant & { product: { id: string; title: string; handle: string; variants?: { nodes: Pick<ShopifyVariant, 'id' | 'title' | 'availableForSale'>[] }; packCountMetafield?: {value:string}|null; featuredImage: ShopifyImage | null } };
+  merchandise: ShopifyVariant & { product: { id: string; title: string; handle: string; variants?: { nodes: Pick<ShopifyVariant, 'id' | 'title' | 'availableForSale' | 'price'>[] }; packCountMetafield?: {value:string}|null; featuredImage: ShopifyImage | null } };
 }
 export interface ShopifyCart {
   id: string; totalQuantity: number;

@@ -7,5 +7,5 @@ const callouts = [
  {name:'Psylliumvezel',kind:'fibre',detail:'Gemalen vlozaadvezel'},
 ];
 export default function IngredientCallouts(){
- return <div lang="nl" className="ingredients ingredient-orbit"><div className="ingredient-intro"><p className="scene-eyebrow">Bewust gekozen ingrediënten</p><h2>Plantaardig.<br/><span className="story-gold-accent">Vol van smaak.</span></h2></div>{callouts.map((item,index)=><div className={`ingredient ingredient-${index+1}`} key={item.name}><span className={`ingredient-photo ingredient-photo-${item.kind}`} aria-hidden="true"/><div><span className="ingredient-name">{item.name}</span><span className="ingredient-description">{item.detail}</span></div></div>)}</div>;
+ return <div lang="nl" className="ingredients ingredient-orbit"><div className="ingredient-intro"><p className="scene-eyebrow">Het geheim zit vanbinnen.</p><h2>De anatomie<br/><span className="story-gold-accent">van heerlijkheid.</span></h2></div>{callouts.map((item,index)=><div className={`ingredient ingredient-${index+1}`} key={item.name}><span className={`ingredient-photo ingredient-photo-${item.kind}`} aria-hidden="true"/><div><span className="ingredient-name">{item.name}</span><span className="ingredient-description">{item.detail}</span></div></div>)}</div>;
 }

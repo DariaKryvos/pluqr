@@ -53,6 +53,8 @@ export function useScrollVideo(root: RefObject<HTMLElement | null>, video: RefOb
         timeline.fromTo(q('.slice-copy'), {autoAlpha:0,y:25}, {autoAlpha:1,y:0,duration:.09}, .18);
         timeline.fromTo(q('.slice-line'), {scaleX:0}, {scaleX:1,duration:.12}, .2);
         timeline.to(q('.slice-copy'), {autoAlpha:0,y:-15,duration:.06}, .53);
+        // Once the oliebol is open, --open goes 0 → 1; CSS uses it on large screens to frame the video smaller.
+        timeline.fromTo(q('.product-stage'), {'--open':0}, {'--open':1,duration:.08,ease:'power2.inOut'}, .53);
         timeline.fromTo(q('.ingredient-intro'), {autoAlpha:0,y:12}, {autoAlpha:1,y:0,duration:.04}, .59);
         timeline.fromTo(q('.ingredient'), {autoAlpha:0,y:14}, {autoAlpha:1,y:0,stagger:.015,duration:.035}, .61);
         timeline.to(q('.ingredient, .ingredient-intro'), {autoAlpha:0,y:-10,duration:.04}, .83);

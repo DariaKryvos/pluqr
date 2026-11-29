@@ -21,7 +21,7 @@ const CART = `
   lines(first: 100) { nodes {
     id quantity attributes { key value } cost { subtotalAmount { ${MONEY} } totalAmount { ${MONEY} } }
     discountAllocations { discountedAmount { ${MONEY} } }
-    merchandise { ... on ProductVariant { ${VARIANT} product { id title handle variants(first: 20) { nodes { id title availableForSale } } packCountMetafield:metafield(namespace:"custom",key:"pack_count") { value } featuredImage { ${IMAGE} } } } }
+    merchandise { ... on ProductVariant { ${VARIANT} product { id title handle variants(first: 20) { nodes { id title availableForSale price { ${MONEY} } } } packCountMetafield:metafield(namespace:"custom",key:"pack_count") { value } featuredImage { ${IMAGE} } } } }
   } pageInfo { hasNextPage endCursor } }
 `;
 const RESULT = `cart { ${CART} } userErrors { code field message } warnings { code message target }`;

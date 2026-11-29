@@ -804,3 +804,201 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 .cart-flavour-select-list button:hover,.cart-flavour-select-list button:focus-visible{background:#153f200f;outline:none}
 .cart-flavour-select-list button[aria-selected="true"]{font-weight:600}
 .cart-flavour-select-list button:disabled{opacity:.45;cursor:not-allowed}
+/* Opening headline: a longer two-line statement, so it is set smaller than the old four-word title. */
+.opening-header+main .cinematic-scene .scene-hero h1.reference-headline{font-size:clamp(44px,5.4vw,92px);line-height:.98;letter-spacing:-.03em}
+.opening-header+main .cinematic-scene .scene-hero h1.reference-headline>span{display:block}
+.opening-header+main .cinematic-scene .scene-hero:has(.reference-headline) .hero-description{display:block;max-width:36ch;margin:22px auto 0;font-size:15px;line-height:1.6}
+@media(max-width:760px){
+ .opening-header+main .cinematic-scene .scene-hero h1.reference-headline{font-size:min(11vw,7svh);line-height:1}
+ .opening-header+main .cinematic-scene .scene-hero:has(.reference-headline) .hero-description{max-width:30ch;margin-top:16px;font-size:13px}
+}
+/* Opening headline: large, solid white and lifted off the video with a deeper shadow. */
+.opening-header+main .cinematic-scene .scene-hero h1.reference-headline{font-size:clamp(52px,6.8vw,124px);line-height:.95;color:#ffffff;-webkit-text-fill-color:#ffffff;text-shadow:0 3px 28px #000000b3,0 2px 6px #000000b3}
+.opening-header+main .cinematic-scene .scene-hero h1.reference-headline>span{color:#ffffff;-webkit-text-fill-color:#ffffff}
+.opening-header+main .cinematic-scene .scene-hero .scene-eyebrow{font-size:13px;color:#ffffff;text-shadow:0 1px 10px #000000b3,0 1px 3px #000000b3}
+@media(max-width:760px){
+ .opening-header+main .cinematic-scene .scene-hero h1.reference-headline{font-size:min(13.5vw,8.5svh);line-height:.98}
+ .opening-header+main .cinematic-scene .scene-hero .scene-eyebrow{font-size:12px}
+}
+/* Opening statement: a quiet lead-in, the promise in large gold italic, and a short upright close. */
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement{display:flex;flex-direction:column;align-items:center;gap:.06em;margin:18px auto 0;font-size:clamp(64px,8.4vw,150px);line-height:1;letter-spacing:0;text-transform:none}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement>span{display:block}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.24em;font-weight:500;letter-spacing:.32em;text-transform:uppercase;margin:0 0 .5em .32em}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{font-style:italic;font-weight:500;letter-spacing:-.015em;line-height:.92;color:#f3dfae;-webkit-text-fill-color:#f3dfae}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key i{font-weight:400;font-size:.82em;margin:0 .04em;color:#ffffff;-webkit-text-fill-color:#ffffff}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.46em;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:.28em 0 0 .14em}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::before,.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::after{content:"";display:inline-block;width:1.4em;height:1px;margin:0 .55em;vertical-align:.32em;background:#f3dfae;box-shadow:0 1px 4px #00000080}
+@media(max-width:760px){
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement{font-size:min(13vw,8svh);margin-top:12px}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.3em;letter-spacing:.26em}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.52em}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::before,.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::after{width:.9em;margin:0 .4em}
+}
+@media(min-width:761px){.opening-header+main .cinematic-scene .scene-hero:has(.hero-statement){padding-top:4svh}}
+/* Larger opening statement. */
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement{font-size:clamp(76px,11.5vw,190px)}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.22em}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.42em}
+@media(max-width:760px){
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement{font-size:min(19vw,10svh)}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{line-height:.88}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.27em}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.46em}
+}
+/* An off-white Christmas setting around the video, with warm fairy-light glows and fine gold sparkle.
+   Phones and tablets always see it; large screens see it once the video shrinks after the cut. */
+.opening-header+main .cinematic-scene,.pin-spacer:has(>.cinematic-scene){background:
+  radial-gradient(circle at 7% 13%,#ffd27a 0 2.5px,#ffd27a66 4px,transparent 15px),
+  radial-gradient(circle at 24% 5%,#ffd27a 0 2px,#ffd27a55 3.5px,transparent 12px),
+  radial-gradient(circle at 81% 9%,#ffd27a 0 3px,#ffd27a66 5px,transparent 17px),
+  radial-gradient(circle at 94% 24%,#ffd27a 0 2px,#ffd27a55 3.5px,transparent 12px),
+  radial-gradient(circle at 4% 40%,#ffd27a 0 2px,#ffd27a55 3.5px,transparent 13px),
+  radial-gradient(circle at 96% 47%,#ffd27a 0 2.5px,#ffd27a66 4px,transparent 15px),
+  radial-gradient(circle at 9% 71%,#ffd27a 0 3px,#ffd27a66 5px,transparent 17px),
+  radial-gradient(circle at 90% 76%,#ffd27a 0 2px,#ffd27a55 3.5px,transparent 12px),
+  radial-gradient(circle at 30% 90%,#ffd27a 0 2px,#ffd27a55 3.5px,transparent 13px),
+  radial-gradient(circle at 72% 94%,#ffd27a 0 2.5px,#ffd27a66 4px,transparent 15px),
+  radial-gradient(#c9a55a40 1px,transparent 1.6px) 0 0/31px 31px,
+  radial-gradient(#c9a55a2e 1px,transparent 1.6px) 15px 17px/37px 37px,
+  radial-gradient(ellipse at 50% 48%,#fffdf8 0%,#faf7f2 55%,#f2eadc 100%)}
+/* Phones and tablets: the text turns green and deep gold so it reads on the light ground. */
+@media(max-width:1024px){
+ .opening-header+main .cinematic-scene{--story-ink:#153f20;--story-accent:#9a7a3c}
+ .opening-header+main .cinematic-scene :is(.scene-hero,.product-promises,.slice-copy,.ingredient-intro,.ingredient,.finale,.story-closing,.media-status){text-shadow:0 0 14px #faf7f2,0 0 3px #faf7f2}
+ .opening-header+main .cinematic-scene .product-promises svg{filter:none}
+ .opening-header+main .cinematic-scene .scene-hero .scene-eyebrow{color:#9a7a3c;text-shadow:0 0 10px #faf7f2}
+ .opening-header+main .cinematic-scene .scene-hero h1.reference-headline,.opening-header+main .cinematic-scene .scene-hero h1.reference-headline>span{color:#153f20;-webkit-text-fill-color:#153f20;text-shadow:0 0 18px #faf7f2,0 0 4px #faf7f2}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key i{color:#153f20;-webkit-text-fill-color:#153f20}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::before,.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::after{background:#9a7a3c;box-shadow:none}
+}
+/* Traditional, elegant opening: upright engraved-style capitals, with only the ampersand in gold italic. */
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement{font-size:clamp(64px,7.4vw,140px)}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.03em;line-height:.95;color:#ffffff;-webkit-text-fill-color:#ffffff}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key i{font-style:italic;font-weight:500;font-size:1.05em;text-transform:none;margin:0 .1em;color:#f3dfae;-webkit-text-fill-color:#f3dfae}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.26em;font-weight:600;letter-spacing:.34em}
+.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.44em;font-weight:600;letter-spacing:.2em}
+@media(max-width:760px){
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement{font-size:min(13vw,8svh)}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{line-height:1}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-lead{font-size:.32em}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail{font-size:.5em}
+}
+@media(max-width:1024px){
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key{color:#153f20;-webkit-text-fill-color:#153f20}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key i{color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
+}
+/* Larger screens: a soft dark glow behind the opening text lifts it off the bright video.
+   It belongs to the hero, so it fades out with the text when scrolling. */
+@media(min-width:1025px){
+ .opening-header+main .cinematic-scene .scene-hero:has(.hero-statement)::before{content:"";position:absolute;inset:-14% -6% -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 58% 60% at 50% 48%,#0c1a10b3 0%,#0c1a1080 42%,#0c1a1026 66%,transparent 80%)}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement,.opening-header+main .cinematic-scene .scene-hero h1.hero-statement>span{text-shadow:0 2px 3px #000000cc,0 4px 24px #000000b3}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-key i{color:#f0c96e;-webkit-text-fill-color:#f0c96e}
+ .opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::before,.opening-header+main .cinematic-scene .scene-hero h1.hero-statement .hero-tail::after{background:#f0c96e;height:2px}
+ .opening-header+main .cinematic-scene .scene-hero .scene-eyebrow{font-size:14px;text-shadow:0 1px 3px #000000cc,0 2px 14px #000000b3}
+}
+/* Story legibility on every screen size.
+   Ingredient labels sit in light frosted cards, so they read over the bright inside of the oliebol. */
+.opening-header+main .cinematic-scene .ingredient-orbit .ingredient>div{padding:9px 13px 10px;border-radius:14px;background:#fffdf8e8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 22px #153f2024,0 1px 2px #153f201a;text-shadow:none}
+.opening-header+main .cinematic-scene .ingredient-orbit .ingredient .ingredient-name,.opening-header+main .cinematic-scene .ingredient-orbit .ingredient-name{color:#153f20;text-shadow:none}
+.opening-header+main .cinematic-scene .ingredient-orbit .ingredient .ingredient-description,.opening-header+main .cinematic-scene .ingredient-orbit .ingredient-description{color:#153f20d9;text-shadow:none}
+.opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro){isolation:isolate}
+.opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro)::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-30% -18%}
+/* Larger screens: white headings over the video, lifted by a soft dark glow. */
+@media(min-width:1025px){
+ .opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro)::before{background:radial-gradient(ellipse 56% 56% at 50% 50%,#0c1a10b3 0%,#0c1a1073 45%,#0c1a1020 68%,transparent 82%)}
+ .opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro) :is(h2,h2 span,.scene-eyebrow){text-shadow:0 2px 3px #000000cc,0 4px 22px #000000b3}
+ .opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro) .scene-eyebrow{font-size:13px;letter-spacing:.2em;color:#f0c96e}
+ .opening-header+main .cinematic-scene :is(.slice-copy h2 span:nth-child(n+3),.ingredient-intro .story-gold-accent){color:#f0c96e;-webkit-text-fill-color:#f0c96e}
+}
+/* Phones and tablets: green headings on the off-white, with a light halo where they cross the video. */
+@media(max-width:1024px){
+ .opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro)::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8e0 0%,#fffdf8a6 45%,#fffdf833 70%,transparent 84%)}
+ .opening-header+main .cinematic-scene :is(.slice-copy,.ingredient-intro) .scene-eyebrow{font-size:11px;font-weight:600}
+ .opening-header+main .cinematic-scene .ingredient-orbit .ingredient>div{padding:6px 10px 7px;border-radius:12px}
+}
+@media(min-width:1025px){.opening-header+main .cinematic-scene .ingredient-orbit .ingredient>div{padding:11px 16px 12px}.opening-header+main .cinematic-scene .ingredient-orbit .ingredient-name{font-size:16px;line-height:1.3}.opening-header+main .cinematic-scene .ingredient-orbit .ingredient-description{font-size:14px;line-height:1.4;margin-top:3px}}
+/* Closing scene: the same glow (large screens) or light halo (small screens) as the other headings. */
+.opening-header+main .cinematic-scene .story-closing{isolation:isolate}
+.opening-header+main .cinematic-scene .story-closing::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-30% -18%}
+@media(min-width:1025px){
+ .opening-header+main .cinematic-scene .story-closing::before{background:radial-gradient(ellipse 56% 56% at 50% 50%,#0c1a10b3 0%,#0c1a1073 45%,#0c1a1020 68%,transparent 82%)}
+ .opening-header+main .cinematic-scene .story-closing :is(h2,.story-closing-description){text-shadow:0 2px 3px #000000cc,0 4px 22px #000000b3}
+ .opening-header+main .cinematic-scene .story-closing .story-gold-accent{color:#f0c96e;-webkit-text-fill-color:#f0c96e}
+ .opening-header+main .cinematic-scene .story-closing .story-closing-description{font-size:16px}
+}
+@media(max-width:1024px){
+ .opening-header+main .cinematic-scene .story-closing::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8e0 0%,#fffdf8a6 45%,#fffdf833 70%,transparent 84%)}
+ .opening-header+main .cinematic-scene .story-closing .story-closing-description{font-size:14px;font-weight:500}
+}
+/* Large screens: after the cut the video shrinks into a framed picture on the Christmas background.
+   --open is animated from 0 to 1 by the scroll timeline. */
+@media(min-width:1025px){
+ .opening-header+main .cinematic-scene .product-stage{scale:calc(1 - .38 * var(--open,0))}
+ .opening-header+main .cinematic-scene .product-stage video{border-radius:calc(46px * var(--open,0));box-shadow:0 30px 80px rgb(21 63 32 / calc(.28 * var(--open,0))),0 4px 14px rgb(21 63 32 / calc(.12 * var(--open,0)))}
+ /* The ingredient heading and closing text now sit on the off-white, so they are green and deep gold with a light halo. */
+ .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing)::before{background:radial-gradient(ellipse 58% 58% at 50% 50%,#fffdf8e6 0%,#fffdf8b3 45%,#fffdf840 70%,transparent 84%)}
+ .opening-header+main .cinematic-scene :is(.ingredient-intro,.story-closing) :is(h2,h2 span,.scene-eyebrow,.story-closing-description){color:#153f20;-webkit-text-fill-color:#153f20;text-shadow:0 0 16px #fffdf8,0 0 4px #fffdf8}
+ .opening-header+main .cinematic-scene :is(.ingredient-intro .story-gold-accent,.story-closing .story-gold-accent,.ingredient-intro .scene-eyebrow){color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
+ .opening-header+main .cinematic-scene .story-closing-rule{background:#9a7a3c}
+}
+@media(min-width:1025px){
+ .opening-header+main .cinematic-scene .product-stage{translate:-50% calc(-50% + 5svh * var(--open,0))}
+ .opening-header+main .cinematic-scene .ingredient-orbit .ingredient-intro h2 .story-gold-accent,.opening-header+main .cinematic-scene .story-closing h2 .story-gold-accent{color:#9a7a3c;-webkit-text-fill-color:#9a7a3c}
+}
+/* Navigation. Large screens: logo on the left with the main links beside it, cart on the right. */
+.nav-inline{display:none}
+@media(min-width:1025px){
+ .opening-header .cinema-nav,.cinema-nav{grid-template-columns:auto auto 1fr;gap:44px}
+ .cinema-nav .nav-menu-button{display:none}
+ .cinema-nav>.brand-logo{grid-column:1;justify-self:start}
+ .cinema-nav .nav-inline{grid-column:2;display:flex;align-items:center;gap:34px}
+ .cinema-nav .nav-inline a{position:relative;padding:8px 0;color:#ffffff;font:500 15px/1.2 var(--control-font);letter-spacing:.01em}
+ .cinema-nav .nav-inline a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+ .cinema-nav .nav-inline a:hover::after,.cinema-nav .nav-inline a:focus-visible::after{transform:scaleX(1)}
+ .opening-header:has(+main .cinematic-scene) .cinema-nav .nav-inline a{color:#153f20}
+ .cinema-nav>.nav-right{grid-column:3}
+}
+/* Smaller screens: a full-screen menu in deep green with large serif links. */
+.menu-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;color:#ffffff;background:radial-gradient(circle at 88% 8%,#f0c96e2e,transparent 32%),radial-gradient(circle at 6% 92%,#f0c96e1f,transparent 36%),radial-gradient(#f0c96e14 1px,transparent 1.6px) 0 0/28px 28px,#123a1d;animation:menu-overlay-in .35s ease both}
+.menu-overlay-top{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.menu-overlay .brand-logo{width:106px;height:46px}
+.menu-overlay-close{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #ffffff40;border-radius:50%;background:none;color:#ffffff;transition:background .2s,border-color .2s}
+.menu-overlay-close:hover{background:#ffffff14;border-color:#ffffff80}
+.menu-overlay nav{flex:1;display:flex;align-items:center}
+.menu-overlay-links{width:100%;margin:24px 0;padding:0;list-style:none;border-top:1px solid #ffffff1f}
+.menu-overlay-links li{animation:menu-item-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.1s + var(--i,0) * .06s)}
+.menu-overlay-links a{display:flex;align-items:baseline;gap:18px;padding:16px 2px;border-bottom:1px solid #ffffff1f;color:#ffffff;font:400 clamp(34px,9vw,58px)/1.05 var(--serif);letter-spacing:-.01em;transition:color .2s,padding .25s}
+.menu-overlay-links a:hover,.menu-overlay-links a:focus-visible{color:#f3dfae;padding-left:10px;outline:none}
+.menu-overlay-footer{animation:menu-item-in .5s .35s cubic-bezier(.2,.7,.2,1) both}
+.menu-overlay-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:#f3dfae;color:#153f20;font:600 16px/1 var(--control-font);transition:background .2s}
+.menu-overlay-cta:hover{background:#ffffff}
+.menu-overlay-contact{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;color:#ffffffc7;font:400 14px/1.4 var(--control-font)}
+.menu-overlay-contact li{display:flex;align-items:center;gap:10px}
+.menu-overlay-contact svg{flex:none;color:#f0c96e}
+.menu-overlay-contact a{color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}
+@keyframes menu-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes menu-item-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:600px){.menu-overlay{padding-inline:6vw}.menu-overlay-footer{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:28px}.menu-overlay-cta{padding:0 32px}.menu-overlay-contact{margin:0;justify-items:end}}
+@media(prefers-reduced-motion:reduce){.menu-overlay,.menu-overlay-links li,.menu-overlay-footer{animation:none}}
+.menu-overlay .brand-logo{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.menu-overlay .brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.menu-overlay-cta{padding:0 28px}
+/* Full-screen menu: smaller links without numbers, and the social media row. */
+.menu-overlay-links a{display:block;padding:13px 2px;font-size:clamp(28px,7.4vw,44px)}
+.menu-overlay-social{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.menu-overlay-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff33;border-radius:50%;color:#ffffff;transition:background .2s,border-color .2s,color .2s}
+.menu-overlay-social a:hover,.menu-overlay-social a:focus-visible{background:#f3dfae;border-color:#f3dfae;color:#153f20;outline:none}
+.menu-overlay-social svg{width:19px;height:19px}
+@media(min-width:600px){.menu-overlay-social{grid-column:1 / -1;justify-content:flex-start;margin-top:4px}}
+/* One typographic voice for the story and the menu, following the opening:
+   Cormorant semibold capitals with slight spacing for headings, Inter semibold spaced capitals for eyebrows. */
+.opening-header+main .cinematic-scene :is(.slice-copy h2,.slice-copy h2 span,.ingredient-intro h2,.ingredient-intro h2 span,.story-closing h2,.story-closing h2 span){font-family:var(--serif);font-weight:600;font-style:normal;text-transform:uppercase;letter-spacing:.02em}
+.opening-header+main .cinematic-scene :is(.scene-hero .scene-eyebrow,.slice-copy .scene-eyebrow,.ingredient-intro .scene-eyebrow){font-family:var(--control-font);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+@media(max-width:1024px){.opening-header+main .cinematic-scene :is(.scene-hero .scene-eyebrow,.slice-copy .scene-eyebrow,.ingredient-intro .scene-eyebrow){font-size:11px}}
+.menu-overlay-links a{font-family:var(--serif);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(24px,6.6vw,38px)}
+@media(min-width:1025px){.cinema-nav .nav-inline a{font:600 17px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.12em}}
+/* Inline menu links: the clean sans-serif, normal case. */
+@media(min-width:1025px){.cinema-nav .nav-inline a{font:500 15px/1.2 var(--control-font);text-transform:none;letter-spacing:.01em}}
+/* The order button below the story uses the same green as over the story. */
+body .floating-order-button,body .floating-order-button:hover{background:#153f20;color:#ffffff;border-color:#153f20}
