@@ -21,7 +21,7 @@ export default function ScrollExperience({videoSrc='/videos/pluqr-plate-to-open-
  }
  return <section ref={root} className="cinematic-scene" id="experience" lang="nl" aria-label="Het verhaal van onze oliebollen">
    <div className="scene-grain" aria-hidden="true"/>
-   <div className="scene-hero"><p className="scene-eyebrow">Verrassend anders</p><h1 className="reference-headline hero-statement"><span className="hero-lead">Te goed om</span><span className="hero-key">glutenvrij <i>&amp;</i> vegan</span><span className="hero-tail">oliebollen</span></h1></div>
+   <div className="scene-hero"><p className="scene-eyebrow">Verrassend anders</p><h1 className="reference-headline hero-statement"><span className="hero-key">glutenvrij <i>&amp;</i> vegan</span><span className="hero-tail">oliebollen</span></h1></div>
    <ul className="product-promises" aria-label="Onze oliebollen">
      <li><Leaf size={20} strokeWidth={1.4} aria-hidden="true"/><span>Vegan</span></li>
      <li><WheatOff size={20} strokeWidth={1.4} aria-hidden="true"/><span>Glutenvrij</span></li>
