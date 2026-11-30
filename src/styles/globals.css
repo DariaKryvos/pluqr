@@ -166,8 +166,9 @@ body{background:var(--green)}
 .cinematic-scene .ingredient-orbit .ingredient-2{left:auto;right:3%;top:27%!important}
 .cinematic-scene .ingredient-orbit .ingredient-3{left:2%;right:auto;top:62%!important}
 .cinematic-scene .ingredient-orbit .ingredient-4{left:auto;right:2%;top:62%!important}
-.cinematic-scene .ingredient-orbit .ingredient-5{left:3%;right:auto;top:77%!important}
-.cinematic-scene .ingredient-orbit .ingredient-6{left:auto;right:3%;top:77%!important}
+/* Slot 4 is empty, so psyllium fills its place and the oil sits centred on the last row. */
+.cinematic-scene .ingredient-orbit .ingredient-5{left:28.5%;right:auto;top:77%!important}
+.cinematic-scene .ingredient-orbit .ingredient-6{left:auto;right:2%;top:62%!important}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-scene .ingredient-orbit .ingredient{inset:auto!important;position:relative}}
 

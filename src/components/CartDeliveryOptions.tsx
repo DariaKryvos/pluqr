@@ -2,10 +2,10 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import {AlertCircle,CheckCircle2,Clock,Loader2,MapPin,Store,Truck} from 'lucide-react';
 import type {DeliveryResult} from '../lib/delivery/check';
-import PickupSlotPicker,{type PickupSlot} from './PickupSlotPicker';
+import PickupDatePicker from './PickupDatePicker';
 import DeliveryDatePicker from './DeliveryDatePicker';
-interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void;pickupSlot:PickupSlot|null;onPickupSlot:(slot:PickupSlot|null)=>void;deliveryDate:string|null;onDeliveryDate:(date:string|null)=>void}
-export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSlot,onPickupSlot,deliveryDate,onDeliveryDate}:Props){
+interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void;pickupDate:string|null;onPickupDate:(date:string|null)=>void;deliveryDate:string|null;onDeliveryDate:(date:string|null)=>void}
+export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupDate,onPickupDate,deliveryDate,onDeliveryDate}:Props){
  const id=useId();
  const [postcode,setPostcode]=useState('');
  const [result,setResult]=useState<DeliveryResult|null>(null);
@@ -59,7 +59,8 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupSl
     <MapPin size={18} aria-hidden="true"/>
     <div><strong>{pickupOnly?'Gratis afhalen · ':''}Pretoriusstraat 35</strong><p>1092 EZ Amsterdam</p><small>Kies ook ‘Afhalen’ bij het afrekenen.</small></div>
    </div>
-   <PickupSlotPicker value={pickupSlot} onChange={onPickupSlot} reveal={reveal}/>
+   <p className="dlv-delivery-time"><Clock size={15} aria-hidden="true"/><span>Afhalen kan tussen <strong>09:00 en 15:00</strong>. Kom langs wanneer het jou uitkomt.</span></p>
+   <PickupDatePicker value={pickupDate} onChange={onPickupDate} reveal={reveal}/>
   </div>:<div className="dlv-panel">
    <label className="dlv-label" htmlFor={id}>Postcode</label>
    <div className={`dlv-field${available?' is-ok':''}${warning?' is-warning':''}`}>

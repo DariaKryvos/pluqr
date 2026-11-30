@@ -21,14 +21,14 @@ export default function ScrollExperience({videoSrc='/videos/pluqr-plate-to-open-
  }
  return <section ref={root} className="cinematic-scene" id="experience" lang="nl" aria-label="Het verhaal van onze oliebollen">
    <div className="scene-grain" aria-hidden="true"/>
-   <div className="scene-hero"><p className="scene-eyebrow">Verrassend anders.</p><h1 className="reference-headline hero-statement"><span className="hero-lead">Te goed om</span><span className="hero-key">glutenvrij <i>&amp;</i> vegan</span><span className="hero-tail">te zijn!</span></h1></div>
+   <div className="scene-hero"><p className="scene-eyebrow">Verrassend anders</p><h1 className="reference-headline hero-statement"><span className="hero-lead">Te goed om</span><span className="hero-key">glutenvrij <i>&amp;</i> vegan</span><span className="hero-tail">oliebollen</span></h1></div>
    <ul className="product-promises" aria-label="Onze oliebollen">
-     <li><Leaf size={20} strokeWidth={1.4} aria-hidden="true"/><span>Veganistisch</span></li>
+     <li><Leaf size={20} strokeWidth={1.4} aria-hidden="true"/><span>Vegan</span></li>
      <li><WheatOff size={20} strokeWidth={1.4} aria-hidden="true"/><span>Glutenvrij</span></li>
      <li><Croissant size={20} strokeWidth={1.4} aria-hidden="true"/><span>Vers gebakken</span></li>
    </ul>
    <ProductVideo videoRef={video} src={videoSrc} sources={videoSrc==='/videos/pluqr-plate-to-open-clean.mp4'?storySources:undefined} poster="/videos/pluqr-story-poster.jpg" status={status}/>
-   <div className="slice-copy"><p className="scene-eyebrow">Een Nederlandse klassieker, in een nieuw jasje.</p><h2><span>Nieuw</span><span>recept.</span><span>Dezelfde</span><span>passie.</span></h2><span className="slice-line"/></div>
+   <div className="slice-copy"><p className="scene-eyebrow">Een Nederlandse klassieker, in een nieuw jasje</p><h2><span>Nieuw</span><span>recept</span><span>Dezelfde</span><span>passie</span></h2><span className="slice-line"/></div>
    <IngredientCallouts/><FinaleTypography/>
  </section>;
 }
