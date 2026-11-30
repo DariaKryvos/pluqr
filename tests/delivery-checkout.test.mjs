@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {validateDeliveryChoice} from '../src/lib/delivery/checkout.ts';
-import {isPickupSlot,pickupDays} from '../src/lib/delivery/pickup.ts';
+import {deliveryDays,isDeliveryDate,isPickupSlot,pickupDays} from '../src/lib/delivery/pickup.ts';
 test('checkout requires a delivery method and never accepts an unchecked postcode',async()=>{
  await assert.rejects(validateDeliveryChoice(undefined,'1106AK'));
  await assert.rejects(validateDeliveryChoice('delivery',undefined));
@@ -32,6 +32,14 @@ test('the schedule offers only the season dates, keeps lead time and respects Am
  assert.ok(isPickupSlot('2026-12-08','11:00',new Date('2026-12-08T08:00:00Z')));
  assert.ok(!isPickupSlot('2026-12-08','10:30',new Date('2026-12-08T08:00:00Z')));
 });
+test('delivery days follow the pickup dates and allow today only before the lead time runs into 13:00',()=>{
+ assert.deepEqual(deliveryDays(new Date('2026-11-01T08:00:00Z')),pickupDays(new Date('2026-11-01T08:00:00Z')).map(day=>day.date));
+ // Tuesday 8 December at 10:00 Amsterdam: 12:00 is before 13:00, so today is still open.
+ assert.ok(isDeliveryDate('2026-12-08',new Date('2026-12-08T09:00:00Z')));
+ // At 11:30 Amsterdam the lead time reaches past 13:00.
+ assert.ok(!isDeliveryDate('2026-12-08',new Date('2026-12-08T10:30:00Z')));
+ assert.ok(!isDeliveryDate('2026-12-01',new Date('2026-11-01T08:00:00Z')));
+});
 test('checkout rechecks the submitted postcode against the actual delivery town',async()=>{
  const oldFetch=globalThis.fetch;
  const before={...process.env};
@@ -41,6 +49,10 @@ test('checkout rechecks the submitted postcode against the actual delivery town'
  try{
   await assert.rejects(validateDeliveryChoice('delivery','1325 RC'),error=>error.code==='DELIVERY_NOT_AVAILABLE');
   town='Amsterdam';
-  assert.deepEqual(await validateDeliveryChoice('delivery','1325 rc'),{method:'delivery',postcode:'1325RC'});
+  const now=new Date('2026-12-02T11:00:00Z');
+  assert.deepEqual(await validateDeliveryChoice('delivery','1325 rc','2026-12-04',now),{method:'delivery',postcode:'1325RC',delivery:'vrijdag 4 december, 13:00–19:00'});
+  // Delivery needs a day from the same schedule as pickup.
+  await assert.rejects(validateDeliveryChoice('delivery','1325 rc',undefined,now),error=>error.code==='DELIVERY_DATE_INVALID');
+  await assert.rejects(validateDeliveryChoice('delivery','1325 rc','2026-12-03',now),error=>error.code==='DELIVERY_DATE_INVALID');
  }finally{globalThis.fetch=oldFetch;for(const key of ['GOOGLE_MAPS_API_KEY','DELIVERY_LOCALITIES']){if(before[key]===undefined)delete process.env[key];else process.env[key]=before[key];}}
 });

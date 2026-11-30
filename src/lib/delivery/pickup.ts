@@ -17,6 +17,8 @@ export const pickupSchedule = {
   ],
   // Dates with different opening hours than `hours`.
   specialHours: {} as Record<string, Hours>,
+  // Home delivery runs on the same dates; the courier calls ahead with the exact time.
+  deliveryHours: ['13:00', '19:00'] as Hours,
 } as const;
 
 export interface PickupDay { date: string; label: string; slots: string[] }
@@ -44,6 +46,23 @@ export function pickupDays(now = new Date()): PickupDay[] {
     if (slots.length) days.push({ date, label: dayLabel(date, { weekday: 'short', day: 'numeric', month: 'short' }), slots });
   }
   return days;
+}
+
+// Delivery days: the pickup dates, and today only while the lead time still fits before the delivery window opens.
+export function deliveryDays(now = new Date()): string[] {
+  const today = amsterdamNow(now);
+  const todayDate = `${today.year}-${pad(today.month)}-${pad(today.day)}`;
+  const sameDay = today.minute + pickupSchedule.leadMinutes <= minutes(pickupSchedule.deliveryHours[0]);
+  return [...pickupSchedule.dates].sort().filter(date => date > todayDate || (date === todayDate && sameDay));
+}
+
+export function isDeliveryDate(date: unknown, now = new Date()) {
+  return typeof date === 'string' && deliveryDays(now).includes(date);
+}
+
+export function formatDeliveryDate(date: string) {
+  const [open, close] = pickupSchedule.deliveryHours;
+  return `${dayLabel(date, { weekday: 'long', day: 'numeric', month: 'long' })}, ${open}–${close}`;
 }
 
 // Formats a YYYY-MM-DD calendar date; UTC on the plain date avoids daylight-saving shifts.
