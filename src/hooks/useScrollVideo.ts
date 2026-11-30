@@ -41,10 +41,13 @@ export function useScrollVideo(root: RefObject<HTMLElement | null>, video: RefOb
       if(Number.isFinite(media.duration)&&media.duration>0)duration=Math.max(0,media.duration-.05);
       if(scope){desiredTime=progress*duration;seek();return;}
       scope = gsap.matchMedia();
-      scope.add('(prefers-reduced-motion: no-preference)', () => {
+      scope.add({motion: '(prefers-reduced-motion: no-preference)', phone: '(max-width: 760px)'}, context => {
+        if (!context.conditions?.motion) return;
+        // Phones get a shorter story to scroll through, with a softer scrub to smooth out touch scrolling.
+        const phone = !!context.conditions.phone;
         const q = gsap.utils.selector(element);
         const clock = { time: 0 };
-        const timeline = gsap.timeline({scrollTrigger: {id: 'pluqr-story', trigger: element, start: () => `top top+=${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height'))||0}`, end: '+=400%', pin: true, scrub: .3, invalidateOnRefresh: true}});
+        const timeline = gsap.timeline({scrollTrigger: {id: 'pluqr-story', trigger: element, start: () => `top top+=${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height'))||0}`, end: phone ? '+=260%' : '+=400%', pin: true, scrub: phone ? .5 : .3, invalidateOnRefresh: true}});
         timeline.to(clock, { time: 1, duration: .56, ease: 'none', onUpdate: () => { progress=clock.time; desiredTime = progress*duration; seek(); } }, .15);
         timeline.to(q('.product-promises'), { autoAlpha: 0, y: -10, duration: .08 }, .12);
         timeline.to(q('.scene-hero'), { yPercent: -35, opacity: 0, duration: .18 }, .02);
