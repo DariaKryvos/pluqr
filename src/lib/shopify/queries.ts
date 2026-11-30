@@ -2,7 +2,7 @@ const IMAGE = `url altText width height`;
 const MONEY = `amount currencyCode`;
 const VARIANT = `id title availableForSale selectedOptions { name value } price { ${MONEY} } compareAtPrice { ${MONEY} }`;
 const PRODUCT = `
-  id handle title description availableForSale
+  id handle title description availableForSale tags
   featuredImage { ${IMAGE} }
   packCountMetafield:metafield(namespace:"custom",key:"pack_count") { value }
   options { name values }

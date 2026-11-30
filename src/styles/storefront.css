@@ -785,6 +785,8 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 .sale-badge.is-inline{position:static;display:inline-flex;flex-direction:row;align-items:center;gap:8px;margin-left:12px;padding:7px 12px;vertical-align:middle;font-size:16px;box-shadow:none}
 .sale-badge.is-inline small{margin:0}
 @media(max-width:760px){.sale-badge{top:8px;right:8px;padding:6px 10px 7px;font-size:17px}.sale-badge small{font-size:8px}}
+/* Narrow cards: every sale badge sits in the bottom corner, so it never touches "Meest populair" and all cards match. */
+@media(max-width:760px){.shop-card-image .sale-badge{top:auto;bottom:8px}}
 /* Phones and tablets: show the whole video at full width instead of a cropped close-up.
    The scene keeps filling the screen in a warm beige from the video, and the top and bottom
    edges fade into it so there is no hard line. */

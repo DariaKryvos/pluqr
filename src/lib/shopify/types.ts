@@ -12,6 +12,8 @@ export interface DiscountAllocation { discountedAmount: Money }
 export interface ShopifyProduct {
   packCount?: number;
   packCountMetafield?: {value:string}|null;
+  // From Shopify tags: `populair` and `sale:<name>`.
+  tags?: string[]; popular?: boolean; saleLabel?: string;
   id: string; handle: string; title: string; description: string; availableForSale: boolean;
   featuredImage: ShopifyImage | null;
   options: { name: string; values: string[] }[];
