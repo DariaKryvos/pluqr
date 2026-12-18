@@ -687,9 +687,10 @@ body{font-family:var(--control-font)}
 .dlv-pickup small{font:400 12px/1.5 var(--control-font);color:#153f20a6}
 @media(max-width:400px){.dlv-methods{gap:8px}.dlv-method{gap:9px;padding:10px 11px;min-height:58px}.dlv-method strong{font-size:13px}.dlv-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){.dlv-spin{animation:none}}
-.dlv-out-of-zone{display:grid;grid-template-columns:16px 1fr;gap:10px;margin:0;padding:12px 14px;border:1px solid #ad986f66;border-radius:12px;background:#ad986f14;font:400 12px/1.55 var(--control-font);color:#153f20}
-.dlv-out-of-zone svg{margin-top:2px;color:#9a7b3f}
-.dlv-out-of-zone strong{font-weight:600;white-space:nowrap}
+/* Out of zone is a hard "no" for delivery, so it reads as a soft red notice rather than the gold hint style. */
+.dlv-out-of-zone{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;margin:0;padding:14px 16px;border:1px solid #b5452f40;border-left:4px solid #b5452f;border-radius:12px;background:#b5452f0d;font:400 13px/1.55 var(--control-font);color:#153f20}
+.dlv-out-of-zone-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#b5452f1f;color:#b5452f}
+.dlv-out-of-zone-title{display:block;margin-bottom:2px;font-weight:600;font-size:14px;color:#9c3a26}
 .dlv-out-of-zone button{margin-left:4px;padding:0;border:0;border-bottom:1px solid #ad986f;background:none;color:#153f20;font:600 12px/1.4 var(--control-font)}
 /* Cart: pickup day and time */
 .dlv-pickup p{margin:2px 0 6px}

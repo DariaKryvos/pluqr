@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
-import {AlertCircle,CheckCircle2,Clock,Loader2,MapPin,Store,Truck} from 'lucide-react';
+import {AlertCircle,CheckCircle2,Clock,Loader2,MapPin,MapPinOff,Store,Truck} from 'lucide-react';
 import type {DeliveryResult} from '../lib/delivery/check';
 import PickupDatePicker from './PickupDatePicker';
 import DeliveryDatePicker from './DeliveryDatePicker';
@@ -49,7 +49,7 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupDa
  const heading=checking?'Postcode controleren…':formatInvalid?'Ongeldige postcode':invalid?'Postcode niet gevonden':outside?'Buiten ons bezorggebied':failed?'Controle tijdelijk niet beschikbaar':available?'We bezorgen bij jou':'Bezorgen we bij jou?';
  const detail=checking?'Even geduld.':formatInvalid?'Vul 4 cijfers en 2 letters in, bijvoorbeeld 1106 AK.':invalid?'We vinden geen adres bij deze postcode. Controleer de cijfers en letters.':outside?'Op deze postcode bezorgen we niet. Je kunt wel gratis afhalen in Amsterdam.':failed?'Probeer het opnieuw of kies gratis afhalen.':available?'Je adres vul je in bij het afrekenen.':'Vul je postcode in, we checken het direct.';
  return <section className="dlv" aria-label="Bezorgen of afhalen">
-  {pickupOnly?<p className="dlv-out-of-zone"><AlertCircle size={16} aria-hidden="true"/><span>We bezorgen niet op <strong>{outOfZone}</strong>, maar je kunt gratis afhalen. <button type="button" onClick={()=>{setOutOfZone(null);setPostcode('');try{sessionStorage.removeItem('pluqr-delivery-postcode');}catch{}choose(false);requestAnimationFrame(()=>document.getElementById(id)?.focus());}}>Andere postcode</button></span></p>:<fieldset className="dlv-methods">
+  {pickupOnly?<p className="dlv-out-of-zone" role="status"><span className="dlv-out-of-zone-icon"><MapPinOff size={18} aria-hidden="true"/></span><span><strong className="dlv-out-of-zone-title">Geen bezorging op {outOfZone}</strong>Dit adres ligt buiten ons bezorggebied. Je kunt je bestelling wel gratis afhalen in Amsterdam. <button type="button" onClick={()=>{setOutOfZone(null);setPostcode('');try{sessionStorage.removeItem('pluqr-delivery-postcode');}catch{}choose(false);requestAnimationFrame(()=>document.getElementById(id)?.focus());}}>Andere postcode</button></span></p>:<fieldset className="dlv-methods">
    <legend>Hoe wil je het ontvangen?</legend>
    <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={!pickup} onChange={()=>choose(false)}/><Truck size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Bezorgen</strong><small>Op jouw adres</small></span></label>
    <label className="dlv-method"><input type="radio" name={`${id}-method`} checked={pickup} onChange={()=>choose(true)}/><Store size={20} strokeWidth={1.6} aria-hidden="true"/><span><strong>Afhalen</strong><small>Gratis</small></span></label>
