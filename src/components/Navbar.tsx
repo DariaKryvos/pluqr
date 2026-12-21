@@ -11,7 +11,7 @@ import { site } from '../lib/seo/site';
 // Shown next to the logo on large screens.
 const inlineLinks=[['/over-pluqr','Over PLUQR'],['/#producten','Onze oliebollen']] as const;
 // The full-screen menu on smaller screens.
-const links=[['/#producten','Onze oliebollen'],['/over-pluqr','Over PLUQR'],['/#experience','De beleving'],['/zakelijk','Zakelijk bestellen']] as const;
+const links=[['/#producten','Onze oliebollen'],['/over-pluqr','Over PLUQR'],['/#experience','De beleving'],['mailto:info@pluqr.nl?subject=Zakelijke%20bestelling%20PLUQR','Zakelijk bestellen']] as const;
 // `dark` shows the green logo for the light homepage header.
 export default function Navbar({dark=false}:{dark?:boolean}) {
  const [open,setOpen] = useState(false);
