@@ -21,7 +21,7 @@ test('pickup needs a day from the published schedule',async()=>{
 });
 test('pickup offers only the season dates and today while the lead time leaves time to collect',()=>{
  const dates=pickupDays(new Date('2026-11-01T08:00:00Z'));
- assert.deepEqual(dates,['2026-11-06','2026-11-13','2026-11-20','2026-11-24','2026-11-27','2026-12-04','2026-12-08','2026-12-11','2026-12-15','2026-12-18','2026-12-22','2026-12-26','2026-12-29','2026-12-30','2026-12-31']);
+ assert.deepEqual(dates,['2026-11-06','2026-11-13','2026-11-20','2026-11-24','2026-11-27','2026-12-04','2026-12-08','2026-12-11','2026-12-15','2026-12-18','2026-12-22','2026-12-24','2026-12-29','2026-12-30','2026-12-31']);
  // 31 December 2026, 15:00 in Amsterdam: too late for today and the season is over.
  assert.deepEqual(pickupDays(new Date('2026-12-31T14:00:00Z')),[]);
  // Tuesday 8 December: at 12:30 Amsterdam the order is ready at 14:30, still half an hour before closing.

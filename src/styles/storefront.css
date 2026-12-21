@@ -982,12 +982,13 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 .menu-overlay-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:#f3dfae;color:#153f20;font:600 16px/1 var(--control-font);transition:background .2s}
 .menu-overlay-cta:hover{background:#ffffff}
 .menu-overlay-contact{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;color:#ffffffc7;font:400 14px/1.4 var(--control-font)}
-.menu-overlay-contact li{display:flex;align-items:center;gap:10px}
-.menu-overlay-contact svg{flex:none;color:#f0c96e}
-.menu-overlay-contact a{color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}
+.menu-overlay-contact li{display:grid;grid-template-columns:16px 1fr;align-items:start;gap:12px}
+.menu-overlay-contact svg{margin-top:2px;color:#f0c96e}
+.menu-overlay-contact a{color:inherit;text-decoration:none;text-underline-offset:3px}.menu-overlay-contact a:hover{text-decoration:underline}
 @keyframes menu-overlay-in{from{opacity:0}to{opacity:1}}
 @keyframes menu-item-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(min-width:600px){.menu-overlay{padding-inline:6vw}.menu-overlay-footer{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:28px}.menu-overlay-cta{padding:0 32px}.menu-overlay-contact{margin:0;justify-items:end}}
+/* Tablet and up: button with socials below it on the left, the contact list as one left-aligned block on the right. */
+@media(min-width:600px){.menu-overlay{padding-inline:6vw}.menu-overlay-footer{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;gap:22px 40px}.menu-overlay-cta{grid-column:1;grid-row:1;padding:0 32px}.menu-overlay-contact{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0}}
 @media(prefers-reduced-motion:reduce){.menu-overlay,.menu-overlay-links li,.menu-overlay-footer{animation:none}}
 .menu-overlay .brand-logo{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0}
 .menu-overlay .brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
@@ -998,7 +999,7 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 .menu-overlay-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff33;border-radius:50%;color:#ffffff;transition:background .2s,border-color .2s,color .2s}
 .menu-overlay-social a:hover,.menu-overlay-social a:focus-visible{background:#f3dfae;border-color:#f3dfae;color:#153f20;outline:none}
 .menu-overlay-social svg{width:19px;height:19px}
-@media(min-width:600px){.menu-overlay-social{grid-column:1 / -1;justify-content:flex-start;margin-top:4px}}
+@media(min-width:600px){.menu-overlay-social{grid-column:1;grid-row:2;margin:0}}
 /* One typographic voice for the story and the menu, following the opening:
    Cormorant semibold capitals with slight spacing for headings, Inter semibold spaced capitals for eyebrows. */
 .opening-header+main .cinematic-scene :is(.slice-copy h2,.slice-copy h2 span,.ingredient-intro h2,.ingredient-intro h2 span,.story-closing h2,.story-closing h2 span){font-family:var(--serif);font-weight:600;font-style:normal;text-transform:uppercase;letter-spacing:.02em}
@@ -1029,5 +1030,27 @@ body .floating-order-button.is-over-story,body .floating-order-button.is-over-st
 body .floating-order-button,body .floating-order-button:hover{background:#153f20;color:#ffffff;border-color:#153f20}
 /* One heading voice across the whole site, matching the story:
    large headings in Cormorant semibold capitals, small labels in Inter semibold. */
-:is(#collection-title,#purchase-help-title,#ingredients-title,#basket-title,#product-dialog-title,#related-title,#about-story-title,.about-hero h1){font-family:var(--serif);font-weight:600;font-style:normal;text-transform:uppercase;letter-spacing:.02em}
+:is(#collection-title,#purchase-help-title,#ingredients-title,#basket-title,#product-dialog-title,#related-title,#about-story-title,#business-title,.about-hero h1){font-family:var(--serif);font-weight:600;font-style:normal;text-transform:uppercase;letter-spacing:.02em}
 :is(.ingredient-catalog h3,.business-details h3){font-weight:600}
+/* Zakelijk bestellen: intro beside the request form, stacked on phones by the shared .about-story rules. */
+.business-page{border-top:0;padding-top:24px;align-items:start}
+.business-page h1{font-size:clamp(32px,3.4vw,46px);line-height:1.1;margin:0 0 24px}
+.business-page>div>p:not(.scene-eyebrow){font-size:14px;line-height:1.9;margin:0 0 16px}
+.business-page>div>p strong{font-weight:600}
+.business-form{padding:28px;border:1px solid #153f201a;border-radius:16px;background:#faf7f2}
+.business-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.business-form label{display:grid;gap:6px;font:500 12px/1.3 var(--control-font);color:#153f20bf}
+.business-form-wide{grid-column:1/-1}
+.business-form :is(input,select,textarea){width:100%;min-height:48px;padding:11px 14px;border:1px solid #153f2033;border-radius:10px;background:#ffffff;color:#153f20;font:400 16px/1.5 var(--control-font)}
+.business-form textarea{resize:vertical;min-height:120px}
+.business-form :is(input,select,textarea):focus{outline:none;border-color:#153f20;box-shadow:0 0 0 3px #153f201a}
+.business-form-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.business-form-submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:22px;border:0;border-radius:999px;background:var(--green);color:#ffffff;font:600 15px/1 var(--control-font)}
+.business-form-submit:disabled{opacity:.6;cursor:wait}
+.business-form-note{margin:12px 0 0;text-align:center;font:400 12px/1.5 var(--control-font);color:#153f20bf}
+.business-sent{display:grid;justify-items:center;gap:8px;padding:40px 28px;border:1px solid #2f7d4640;border-radius:16px;background:#2f7d460d;text-align:center;color:#153f20}
+.business-sent svg{color:#2f7d46}
+.business-sent h2{margin:4px 0 0;font:600 22px/1.3 var(--control-font)}
+.business-sent p{margin:0;font-size:14px;line-height:1.7}
+@media(max-width:760px){.business-form{padding:20px}.business-form-grid{grid-template-columns:1fr}}
+.contact-email{user-select:all}

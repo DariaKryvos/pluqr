@@ -11,7 +11,7 @@ import { site } from '../lib/seo/site';
 // Shown next to the logo on large screens.
 const inlineLinks=[['/over-pluqr','Over PLUQR'],['/#producten','Onze oliebollen']] as const;
 // The full-screen menu on smaller screens.
-const links=[['/#producten','Onze oliebollen'],['/over-pluqr','Over PLUQR'],['/#experience','De beleving'],['mailto:info@pluqr.nl?subject=Zakelijke%20bestelling%20PLUQR','Zakelijk bestellen']] as const;
+const links=[['/#producten','Onze oliebollen'],['/over-pluqr','Over PLUQR'],['/#experience','De beleving'],['/zakelijk','Zakelijk bestellen']] as const;
 // `dark` shows the green logo for the light homepage header.
 export default function Navbar({dark=false}:{dark?:boolean}) {
  const [open,setOpen] = useState(false);
@@ -64,7 +64,7 @@ export default function Navbar({dark=false}:{dark?:boolean}) {
    <ul className="menu-overlay-contact">
     <li><MapPin size={15} aria-hidden="true"/>Gratis afhalen · Pretoriusstraat 35, Amsterdam</li>
     <li><Phone size={15} aria-hidden="true"/><a href={`tel:${site.telephone}`}>085 – 301 5920</a></li>
-    <li><Mail size={15} aria-hidden="true"/><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><Mail size={15} aria-hidden="true"/><span className="contact-email">{site.email}</span></li>
    </ul>
    <ul className="menu-overlay-social" aria-label="PLUQR op sociale media">{socialLinks.map(({name,href,icon})=><li key={name}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`PLUQR op ${name} (opent in nieuw tabblad)`}>{icon}</a></li>)}</ul>
   </div>
