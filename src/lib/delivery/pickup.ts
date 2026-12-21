@@ -9,12 +9,12 @@ export const pickupSchedule = {
   // Ordering for today closes once less than this is left of the pickup hours after the lead time.
   minPickupMinutes: 30,
   hours: ['09:00', '15:00'] as Hours,
-  // Season 2026: weeks 45–47 Friday, 48–51 Tuesday and Friday (except 1 December), week 52 on 22 and 26 December, week 53 on 29–31 December.
+  // Season 2026: weeks 45–47 Friday, 48–51 Tuesday and Friday (except 1 December), week 52 on 22 and 24 December, week 53 on 29–31 December.
   // Every other date is closed.
   dates: [
     '2026-11-06', '2026-11-13', '2026-11-20',
     '2026-11-24', '2026-11-27', '2026-12-04', '2026-12-08', '2026-12-11', '2026-12-15', '2026-12-18',
-    '2026-12-22', '2026-12-26',
+    '2026-12-22', '2026-12-24',
     '2026-12-29', '2026-12-30', '2026-12-31',
   ],
   // Dates with different pickup hours than `hours`.
