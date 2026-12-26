@@ -19,22 +19,20 @@ test('pickup needs a day from the published schedule',async()=>{
  await assert.rejects(validateDeliveryChoice('pickup',null,'2026-12-01',now),error=>error.code==='PICKUP_DATE_INVALID');
  await assert.rejects(validateDeliveryChoice('pickup',null,{date:'2026-12-04',time:'10:00'},now),error=>error.code==='PICKUP_DATE_INVALID');
 });
-test('pickup offers only the season dates and today while the lead time leaves time to collect',()=>{
+test('pickup offers only the season dates, from tomorrow on',()=>{
  const dates=pickupDays(new Date('2026-11-01T08:00:00Z'));
  assert.deepEqual(dates,['2026-11-06','2026-11-13','2026-11-20','2026-11-24','2026-11-27','2026-12-04','2026-12-08','2026-12-11','2026-12-15','2026-12-18','2026-12-22','2026-12-24','2026-12-29','2026-12-30','2026-12-31']);
- // 31 December 2026, 15:00 in Amsterdam: too late for today and the season is over.
- assert.deepEqual(pickupDays(new Date('2026-12-31T14:00:00Z')),[]);
- // Tuesday 8 December: at 12:30 Amsterdam the order is ready at 14:30, still half an hour before closing.
- assert.ok(isPickupDate('2026-12-08',new Date('2026-12-08T11:30:00Z')));
- // At 12:31 there is less than half an hour left to collect it.
- assert.ok(!isPickupDate('2026-12-08',new Date('2026-12-08T11:31:00Z')));
+ // 30 December at 23:59 Amsterdam is the last moment to order for 31 December.
+ assert.deepEqual(pickupDays(new Date('2026-12-30T22:59:00Z')),['2026-12-31']);
+ // From midnight 31 December is today, so it can no longer be chosen and the season is over.
+ assert.deepEqual(pickupDays(new Date('2026-12-30T23:00:00Z')),[]);
+ // Tuesday 8 December itself, even first thing in the morning.
+ assert.ok(!isPickupDate('2026-12-08',new Date('2026-12-07T23:30:00Z')));
 });
-test('delivery days follow the pickup dates and allow today only before the lead time runs into 13:00',()=>{
+test('delivery days follow the pickup dates and never include today',()=>{
  assert.deepEqual(deliveryDays(new Date('2026-11-01T08:00:00Z')),pickupDays(new Date('2026-11-01T08:00:00Z')));
- // Tuesday 8 December at 10:00 Amsterdam: 12:00 is before 13:00, so today is still open.
- assert.ok(isDeliveryDate('2026-12-08',new Date('2026-12-08T09:00:00Z')));
- // At 11:30 Amsterdam the lead time reaches past 13:00.
- assert.ok(!isDeliveryDate('2026-12-08',new Date('2026-12-08T10:30:00Z')));
+ assert.ok(isDeliveryDate('2026-12-08',new Date('2026-12-07T22:59:00Z')));
+ assert.ok(!isDeliveryDate('2026-12-08',new Date('2026-12-07T23:00:00Z')));
  assert.ok(!isDeliveryDate('2026-12-01',new Date('2026-11-01T08:00:00Z')));
 });
 test('checkout rechecks the submitted postcode against the actual delivery town',async()=>{

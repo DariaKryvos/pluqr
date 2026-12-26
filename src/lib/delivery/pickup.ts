@@ -1,13 +1,10 @@
 // Pickup and delivery schedule. Shared by the cart pickers and the checkout check,
 // so a customer can never submit a day the shop does not offer. Customers choose only a day:
 // pickup is any time within the opening hours, and the courier calls ahead with the delivery time.
+// Orders are for a later day only: ordering for a day closes at 23:59 the day before, so there is time to bake.
 type Hours = readonly [open: string, close: string];
 export const pickupSchedule = {
   timeZone: 'Europe/Amsterdam',
-  // Orders need this long before they can be collected or delivered, so there is time to bake.
-  leadMinutes: 120,
-  // Ordering for today closes once less than this is left of the pickup hours after the lead time.
-  minPickupMinutes: 30,
   hours: ['09:00', '15:00'] as Hours,
   // Season 2026: weeks 45–47 Friday, 48–51 Tuesday and Friday (except 1 December), week 52 on 22 and 24 December, week 53 on 29–31 December.
   // Every other date is closed.
@@ -23,26 +20,22 @@ export const pickupSchedule = {
   deliveryHours: ['13:00', '19:00'] as Hours,
 } as const;
 
-const pad = (value: number) => String(value).padStart(2, '0');
-const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 const pickupHours = (date: string) => pickupSchedule.specialHours[date] ?? pickupSchedule.hours;
 const longDay = (date: string) => dayLabel(date, { weekday: 'long', day: 'numeric', month: 'long' });
 
-function amsterdamNow(now: Date) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: pickupSchedule.timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(part => [part.type, part.value]));
-  return { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day), minute: Number(parts.hour) * 60 + Number(parts.minute) };
+function amsterdamToday(now: Date) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: pickupSchedule.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now).map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-// Season dates from today on; today only while `openToday` says the lead time still fits.
-function scheduleDays(now: Date, openToday: (date: string, earliest: number) => boolean) {
-  const today = amsterdamNow(now);
-  const todayDate = `${today.year}-${pad(today.month)}-${pad(today.day)}`;
-  const earliest = today.minute + pickupSchedule.leadMinutes;
-  return [...pickupSchedule.dates].sort().filter(date => date > todayDate || (date === todayDate && openToday(date, earliest)));
+// Season dates after today in Amsterdam; today itself is never offered.
+function scheduleDays(now: Date) {
+  const today = amsterdamToday(now);
+  return [...pickupSchedule.dates].sort().filter(date => date > today);
 }
 
 export function pickupDays(now = new Date()): string[] {
-  return scheduleDays(now, (date, earliest) => earliest + pickupSchedule.minPickupMinutes <= minutes(pickupHours(date)[1]));
+  return scheduleDays(now);
 }
 
 export function isPickupDate(date: unknown, now = new Date()) {
@@ -54,9 +47,8 @@ export function formatPickupDate(date: string) {
   return `${longDay(date)}, ${open}–${close}`;
 }
 
-// Delivery days: today only while the lead time still fits before the delivery window opens.
 export function deliveryDays(now = new Date()): string[] {
-  return scheduleDays(now, (_, earliest) => earliest <= minutes(pickupSchedule.deliveryHours[0]));
+  return scheduleDays(now);
 }
 
 export function isDeliveryDate(date: unknown, now = new Date()) {
