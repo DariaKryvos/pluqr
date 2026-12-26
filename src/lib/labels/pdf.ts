@@ -1,9 +1,12 @@
-// Minimal PDF writer for text labels: built-in Helvetica fonts, text and lines, one page per label.
+// Minimal PDF writer for labels: built-in Helvetica fonts, text, lines and black-and-white images, one page per label.
 // Built-in fonts mean no font files and no dependencies; text is limited to WinAnsi (Latin-1) characters.
 export type Font = 'regular' | 'bold';
+// 1 bit per pixel (0 = black), Flate-compressed, base64.
+export interface PdfImage { width: number; height: number; data: string }
 export type LabelItem =
   | { kind: 'text'; x: number; y: number; size: number; font: Font; text: string }
-  | { kind: 'line'; x1: number; y1: number; x2: number; y2: number; width: number };
+  | { kind: 'line'; x1: number; y1: number; x2: number; y2: number; width: number }
+  | { kind: 'image'; x: number; y: number; width: number; height: number; image: PdfImage };
 
 const mm = (value: number) => value * 72 / 25.4;
 // DYMO 99014 shipping label, 54 × 101 mm. Content is laid out landscape and rotated onto the
@@ -54,11 +57,12 @@ function ellipsis(text: string, width: number, size: number, font: Font) {
 }
 
 const n = (value: number) => Number(value.toFixed(2)).toString();
-function pageStream(items: LabelItem[]) {
+function pageStream(items: LabelItem[], imageName: (image: PdfImage) => string) {
   // Rotate the landscape layout 90° onto the portrait label.
   const ops = [`0 1 -1 0 ${n(labelHeight)} 0 cm`];
   for (const item of items) {
     if (item.kind === 'line') ops.push(`${n(item.width)} w ${n(item.x1)} ${n(item.y1)} m ${n(item.x2)} ${n(item.y2)} l S`);
+    else if (item.kind === 'image') ops.push(`q ${n(item.width)} 0 0 ${n(item.height)} ${n(item.x)} ${n(item.y)} cm /${imageName(item.image)} Do Q`);
     else ops.push(`BT /${item.font === 'bold' ? 'F2' : 'F1'} ${n(item.size)} Tf ${n(item.x)} ${n(item.y)} Td <${winAnsiHex(item.text)}> Tj ET`);
   }
   return ops.join('\n');
@@ -67,15 +71,24 @@ function pageStream(items: LabelItem[]) {
 export function renderPdf(pages: LabelItem[][]) {
   const objects: string[] = [];
   const pageIds = pages.map((_, index) => 5 + index * 2);
+  const images = [...new Set(pages.flat().flatMap(item => item.kind === 'image' ? [item.image] : []))];
+  const imageId = (image: PdfImage) => 5 + pages.length * 2 + images.indexOf(image);
+  const imageName = (image: PdfImage) => `Im${images.indexOf(image)}`;
+  const xObjects = images.length ? ` /XObject << ${images.map(image => `/${imageName(image)} ${imageId(image)} 0 R`).join(' ')} >>` : '';
   objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
   objects[2] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pages.length} >>`;
   objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
   objects[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
   pages.forEach((items, index) => {
-    const stream = pageStream(items);
-    objects[pageIds[index]] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(labelHeight)} ${n(labelWidth)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageIds[index] + 1} 0 R >>`;
+    const stream = pageStream(items, imageName);
+    objects[pageIds[index]] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(labelHeight)} ${n(labelWidth)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xObjects} >> /Contents ${pageIds[index] + 1} 0 R >>`;
     objects[pageIds[index] + 1] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
   });
+  for (const image of images) {
+    // Hex-encoded on top of Flate, so the file stays plain ASCII.
+    const hex = `${Buffer.from(image.data, 'base64').toString('hex')}>`;
+    objects[imageId(image)] = `<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} /ColorSpace /DeviceGray /BitsPerComponent 1 /Filter [/ASCIIHexDecode /FlateDecode] /Length ${hex.length} >>\nstream\n${hex}\nendstream`;
+  }
   let pdf = '%PDF-1.4\n';
   const offsets: number[] = [];
   for (let id = 1; id < objects.length; id++) {

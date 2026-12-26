@@ -18,7 +18,8 @@ export async function printPdf(pdf: Buffer, title: string, idempotencyKey: strin
       'Content-Type': 'application/json',
       'X-Idempotency-Key': idempotencyKey,
     },
-    body: JSON.stringify({ printerId: config.printerId, title, contentType: 'pdf_base64', content: pdf.toString('base64'), source: 'PLUQR webshop' }),
+    // Without a paper name the DYMO driver uses its default (a narrow address label) and shrinks the label onto it.
+    body: JSON.stringify({ printerId: config.printerId, title, contentType: 'pdf_base64', content: pdf.toString('base64'), source: 'PLUQR webshop', options: { paper: '99014 Shipping', fit_to_page: true } }),
     signal: AbortSignal.timeout(4000),
   });
   if (response.status === 409) return { duplicate: true };
