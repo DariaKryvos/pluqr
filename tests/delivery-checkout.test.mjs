@@ -19,20 +19,21 @@ test('pickup needs a day from the published schedule',async()=>{
  await assert.rejects(validateDeliveryChoice('pickup',null,'2026-12-01',now),error=>error.code==='PICKUP_DATE_INVALID');
  await assert.rejects(validateDeliveryChoice('pickup',null,{date:'2026-12-04',time:'10:00'},now),error=>error.code==='PICKUP_DATE_INVALID');
 });
-test('pickup offers only the season dates, from tomorrow on',()=>{
+test('pickup offers the season dates until 12:00 on the day itself',()=>{
  const dates=pickupDays(new Date('2026-11-01T08:00:00Z'));
  assert.deepEqual(dates,['2026-11-06','2026-11-13','2026-11-20','2026-11-24','2026-11-27','2026-12-04','2026-12-08','2026-12-11','2026-12-15','2026-12-18','2026-12-22','2026-12-24','2026-12-29','2026-12-30','2026-12-31']);
- // 30 December at 23:59 Amsterdam is the last moment to order for 31 December.
- assert.deepEqual(pickupDays(new Date('2026-12-30T22:59:00Z')),['2026-12-31']);
- // From midnight 31 December is today, so it can no longer be chosen and the season is over.
- assert.deepEqual(pickupDays(new Date('2026-12-30T23:00:00Z')),[]);
- // Tuesday 8 December itself, even first thing in the morning.
- assert.ok(!isPickupDate('2026-12-08',new Date('2026-12-07T23:30:00Z')));
+ // 31 December at 11:59 Amsterdam is the last moment to order for 31 December.
+ assert.deepEqual(pickupDays(new Date('2026-12-31T10:59:00Z')),['2026-12-31']);
+ // From 12:00 on 31 December it can no longer be chosen and the season is over.
+ assert.deepEqual(pickupDays(new Date('2026-12-31T11:00:00Z')),[]);
+ // Tuesday 8 December itself, in the morning and after noon.
+ assert.ok(isPickupDate('2026-12-08',new Date('2026-12-08T08:00:00Z')));
+ assert.ok(!isPickupDate('2026-12-08',new Date('2026-12-08T11:00:00Z')));
 });
-test('delivery days follow the pickup dates and never include today',()=>{
+test('delivery days follow the pickup dates and close at 12:00 on the day',()=>{
  assert.deepEqual(deliveryDays(new Date('2026-11-01T08:00:00Z')),pickupDays(new Date('2026-11-01T08:00:00Z')));
- assert.ok(isDeliveryDate('2026-12-08',new Date('2026-12-07T22:59:00Z')));
- assert.ok(!isDeliveryDate('2026-12-08',new Date('2026-12-07T23:00:00Z')));
+ assert.ok(isDeliveryDate('2026-12-08',new Date('2026-12-08T10:59:00Z')));
+ assert.ok(!isDeliveryDate('2026-12-08',new Date('2026-12-08T11:00:00Z')));
  assert.ok(!isDeliveryDate('2026-12-01',new Date('2026-11-01T08:00:00Z')));
 });
 test('checkout rechecks the submitted postcode against the actual delivery town',async()=>{

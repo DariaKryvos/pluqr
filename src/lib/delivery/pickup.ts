@@ -1,7 +1,7 @@
 // Pickup and delivery schedule. Shared by the cart pickers and the checkout check,
 // so a customer can never submit a day the shop does not offer. Customers choose only a day:
 // pickup is any time within the opening hours, and the courier calls ahead with the delivery time.
-// Orders are for a later day only: ordering for a day closes at 23:59 the day before, so there is time to bake.
+// Ordering for a day closes at 12:00 on that day itself.
 type Hours = readonly [open: string, close: string];
 export const pickupSchedule = {
   timeZone: 'Europe/Amsterdam',
@@ -18,20 +18,22 @@ export const pickupSchedule = {
   specialHours: {} as Record<string, Hours>,
   // Home delivery runs on the same dates.
   deliveryHours: ['13:00', '19:00'] as Hours,
+  // Hour in Amsterdam on the day itself after which that day can no longer be ordered.
+  orderCutoffHour: 12,
 } as const;
 
 const pickupHours = (date: string) => pickupSchedule.specialHours[date] ?? pickupSchedule.hours;
 const longDay = (date: string) => dayLabel(date, { weekday: 'long', day: 'numeric', month: 'long' });
 
-function amsterdamToday(now: Date) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: pickupSchedule.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now).map(part => [part.type, part.value]));
-  return `${parts.year}-${parts.month}-${parts.day}`;
+function amsterdamNow(now: Date) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: pickupSchedule.timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(part => [part.type, part.value]));
+  return { today: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 }
 
-// Season dates after today in Amsterdam; today itself is never offered.
+// Season dates still open in Amsterdam: today stays on offer until the order cutoff.
 function scheduleDays(now: Date) {
-  const today = amsterdamToday(now);
-  return [...pickupSchedule.dates].sort().filter(date => date > today);
+  const { today, hour } = amsterdamNow(now);
+  return [...pickupSchedule.dates].sort().filter(date => date > today || (date === today && hour < pickupSchedule.orderCutoffHour));
 }
 
 export function pickupDays(now = new Date()): string[] {
