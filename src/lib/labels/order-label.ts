@@ -7,7 +7,7 @@ export interface ShopifyOrder {
   name?: string;
   created_at?: string;
   phone?: string | null;
-  line_items?: { title?: string; variant_title?: string | null; quantity?: number }[];
+  line_items?: { title?: string; variant_title?: string | null; quantity?: number; requires_shipping?: boolean }[];
   note_attributes?: { name?: string; value?: string }[];
   shipping_address?: Address | null;
   billing_address?: Address | null;
@@ -48,7 +48,9 @@ export function orderLabels(order: ShopifyOrder) {
   const moment = (pickup ? attributes.Afhaalmoment : attributes.Bezorgdag?.replace(/\s*\(.*\)$/, '')) || clean(order.shipping_lines?.[0]?.title);
   const customer = clean(address?.name) || fullName(address) || fullName(order.customer) || clean(order.billing_address?.name) || fullName(order.billing_address);
   const phone = clean(address?.phone) || clean(order.phone) || clean(order.customer?.phone) || clean(order.billing_address?.phone);
-  return (order.line_items || []).filter(item => (item.quantity ?? 0) > 0).map(item => ({
+  // A tip is an order line too, but nothing to pack: it never requires shipping.
+  const products = (order.line_items || []).filter(item => (item.quantity ?? 0) > 0 && item.requires_shipping !== false && clean(item.title) !== 'Tip');
+  return products.map(item => ({
     order: clean(order.name),
     customer,
     address: pickup || !address ? [] : [[clean(address.address1), clean(address.address2)].filter(Boolean).join(' '), [clean(address.zip), clean(address.city)].filter(Boolean).join(' ')].filter(Boolean),

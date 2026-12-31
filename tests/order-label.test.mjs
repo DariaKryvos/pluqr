@@ -11,6 +11,8 @@ test('one delivery label per product line, with address, phone and day',()=>{
  assert.deepEqual(labels[0],{order:'Q-1042GV',customer:'Anna de Vries',address:['Pretoriusstraat 1 2 hoog','1092 EZ Amsterdam'],phone:'+31 6 12345678',product:'2× Family pack rozijnen',moment:'04.12.2026 13:00 - 19:00 (vrijdag)'});
  assert.equal(labels[1].product,'Oliebol');
  assert.equal(orderLabels({...order,line_items:[{title:'Family pack',variant_title:'Mix van naturel & rozijnen',quantity:1}]})[0].product,'Family pack mix');
+ // A tip is an order line but gets no label.
+ assert.deepEqual(orderLabels({...order,line_items:[{title:'Party pack',variant_title:'Mix van naturel & rozijnen',quantity:1,requires_shipping:true},{title:'Tip',quantity:1,requires_shipping:false}]}).map(label=>label.product),['Party pack mix']);
 });
 test('pickup labels show the pickup moment and no address',()=>{
  const [label]=orderLabels({...order,shipping_address:null,note_attributes:[{name:'Voorkeur ontvangst',value:'Gratis afhalen — Pretoriusstraat 35, 1092 EZ Amsterdam'},{name:'Afhaalmoment',value:'vrijdag 6 november, 09:00–15:00'}]});

@@ -1,7 +1,7 @@
 // Pickup and delivery schedule. Shared by the cart pickers and the checkout check,
 // so a customer can never submit a day the shop does not offer. Customers choose only a day:
 // pickup is any time within the opening hours, and the courier calls ahead with the delivery time.
-// Ordering for a day closes at 12:00 on that day itself.
+// Ordering for a day closes at 11:00 on that day itself.
 type Hours = readonly [open: string, close: string];
 export const pickupSchedule = {
   timeZone: 'Europe/Amsterdam',
@@ -19,7 +19,7 @@ export const pickupSchedule = {
   // Home delivery runs on the same dates.
   deliveryHours: ['13:00', '19:00'] as Hours,
   // Hour in Amsterdam on the day itself after which that day can no longer be ordered.
-  orderCutoffHour: 12,
+  orderCutoffHour: 11,
 } as const;
 
 const pickupHours = (date: string) => pickupSchedule.specialHours[date] ?? pickupSchedule.hours;
