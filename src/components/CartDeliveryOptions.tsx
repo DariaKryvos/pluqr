@@ -4,6 +4,8 @@ import {AlertCircle,CheckCircle2,Clock,Loader2,MapPin,MapPinOff,Store,Truck} fro
 import type {DeliveryResult} from '../lib/delivery/check';
 import PickupDatePicker from './PickupDatePicker';
 import DeliveryDatePicker from './DeliveryDatePicker';
+import SoldOutNotice from './SoldOutNotice';
+import {deliveryDays} from '../lib/delivery/pickup';
 interface Props{pickup:boolean;onPickup:(value:boolean)=>void;onVerified:(postcode:string|null)=>void;pickupDate:string|null;onPickupDate:(date:string|null)=>void;deliveryDate:string|null;onDeliveryDate:(date:string|null)=>void}
 export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupDate,onPickupDate,deliveryDate,onDeliveryDate}:Props){
  const id=useId();
@@ -15,6 +17,9 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupDa
  const [outOfZone,setOutOfZone]=useState<string|null>(null);
  // Only a customer choosing pickup scrolls to the calendar, not a cart that opens with pickup already set.
  const [reveal,setReveal]=useState(false);
+ // With no delivery day left there is nothing to check a postcode for; worked out after mount because it depends on the time.
+ const [soldOut,setSoldOut]=useState(false);
+ useEffect(()=>{setSoldOut(!deliveryDays().length);},[]);
  function choose(value:boolean){setReveal(value);onPickup(value);}
  // The parent recreates onPickup every render, so the check effect reads it through a ref.
  const choosePickup=useRef(onPickup);
@@ -61,7 +66,7 @@ export default function CartDeliveryOptions({pickup,onPickup,onVerified,pickupDa
    </div>
    <p className="dlv-delivery-time"><Clock size={15} aria-hidden="true"/><span>Afhalen kan tussen <strong>09:00 en 15:00</strong>. Kom langs wanneer het jou uitkomt.</span></p>
    <PickupDatePicker value={pickupDate} onChange={onPickupDate} reveal={reveal}/>
-  </div>:<div className="dlv-panel">
+  </div>:soldOut?<div className="dlv-panel"><SoldOutNotice/></div>:<div className="dlv-panel">
    <label className="dlv-label" htmlFor={id}>Postcode</label>
    <div className={`dlv-field${available?' is-ok':''}${warning?' is-warning':''}`}>
     <input id={id} aria-invalid={invalid||outside} aria-describedby={`${id}-result`} autoComplete="postal-code" name="postal-code" placeholder="1234 AB" maxLength={7} value={postcode} onBlur={()=>setBlurred(true)} onChange={event=>{onVerified(null);setResult(null);setBlurred(false);setPostcode(event.target.value);try{sessionStorage.setItem('pluqr-delivery-postcode',event.target.value);}catch{}}}/>

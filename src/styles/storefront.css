@@ -712,7 +712,9 @@ body{font-family:var(--control-font)}
 .dlv-slot-summary.is-set{color:#153f20;box-shadow:inset 0 0 0 1px #2f7d4655}
 .dlv-slot-summary.is-set svg{color:#2f7d46}
 .dlv-slot-summary strong{font-weight:600}
-.dlv-slot-empty{margin:14px 0 0;font:400 12px/1.5 var(--control-font);color:#8a6a2e}
+.dlv-soldout{margin:14px 0 0;padding:16px 18px;border-radius:12px;background:#f6efe1;box-shadow:inset 0 0 0 1.5px var(--gold);text-align:center;font:400 13px/1.5 var(--control-font);color:var(--green)}
+.dlv-soldout p{margin:0}
+.dlv-soldout .dlv-soldout-title{margin:0 0 4px;font:600 22px/1.2 var(--heading-font);color:#8a6a2e}
 @media(max-width:400px){.dlv-days label{flex-basis:54px}.dlv-times{grid-template-columns:repeat(4,1fr)}}
 
 /* Main menu panel */
